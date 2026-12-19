@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-page="voldo-organizers-case">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOLDO for Organizers case study</title>
+<meta name="description" content="A web concept for people who run volunteer programs: a dashboard that shows which shifts are short, a block-based page editor and a landing page. Designed in Figma with AI support.">
+<link rel="canonical" href="https://dkiplikurniawan.github.io/voldo-organizers.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A volunteer tool that shows who is still missing">
+<meta property="og:description" content="Product design concept: the web side of VOLDO, with a dashboard, a page editor and a landing page.">
+<meta property="og:url" content="https://dkiplikurniawan.github.io/voldo-organizers.html">
+<meta property="og:image" content="https://dkiplikurniawan.github.io/assets/voldo-web/landing.webp">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#F2F7F3;--sand:#FCF4EA;--ink:#14201B;--ink2:#3D4B44;--ink3:#54635B;--line:#DCE5DF;--green:#0C4E36;--green2:#1E785A;--mint:#AEF0CC;--open:#D9772B;--warn:#8A4410;--focus:#2563EB}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.14;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.2vw,3.5rem);max-width:17ch}h2{font-size:clamp(1.6rem,3.2vw,2.2rem)}h3{font-size:1.12rem;letter-spacing:-.01em;line-height:1.35}
+p{margin:0;max-width:66ch;color:var(--ink2)}p+p{margin-top:.85em}h2+p{margin-top:16px}
+a{color:inherit;text-underline-offset:3px}
+:where(a,input):focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+img{display:block;width:100%;height:auto}
+.in{width:min(1120px,100% - 2*max(5vw,16px));margin-inline:auto}
+section{padding-block:clamp(44px,6.5vw,84px)}
+.soft{background:var(--soft)}
+figure{margin:0}figure img{border-radius:12px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:15px;line-height:1.5;color:var(--ink3);margin-top:12px;max-width:62ch}
+figcaption b{color:var(--ink)}
+.gap{margin-top:clamp(24px,3.5vw,40px)}
+.two{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.skip{position:absolute;left:16px;top:-60px;background:#fff;color:var(--ink);padding:10px 16px;border-radius:8px;z-index:9}.skip:focus{top:12px}
+.bar{background:var(--green);color:#fff;font-size:15px}
+.bar .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding-block:14px}
+.bar a{padding-block:6px;text-decoration:none;font-weight:500}.bar a:hover{text-decoration:underline}
+.hero{background:var(--green);color:#fff;padding-block:clamp(24px,4vw,48px) 0}
+.hero p{color:var(--mint);font-size:clamp(1.05rem,1.6vw,1.2rem);margin-top:20px;max-width:58ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin:28px 0 0;padding-bottom:clamp(28px,4vw,44px);font-size:15px;line-height:1.45}
+@media(min-width:800px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.facts dt{color:var(--mint)}.facts dd{margin:2px 0 0;color:#fff}
+.cut{background:linear-gradient(var(--green) 55%,var(--bg) 55%)}
+.cut img{border:0;box-shadow:0 4px 12px rgba(12,50,36,.12),0 28px 70px rgba(12,50,36,.24)}
+.plain{margin:14px 0 0;padding:0;list-style:none}.plain li{padding:13px 0;border-top:1px solid var(--line);color:var(--ink2)}.plain li b{color:var(--ink)}
+.demo{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);margin-top:28px;display:grid;gap:20px 40px;align-items:center}
+@media(min-width:800px){.demo{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.crowd{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(4px,1vw,12px);margin:0;padding:0;list-style:none}
+.crowd svg{display:block;width:100%;height:auto;overflow:visible}
+.crowd svg *{fill:var(--green);stroke:var(--green);stroke-width:1.1;transition:fill .18s ease-out,stroke .18s ease-out}
+.crowd .off svg *{fill:#fff;stroke:var(--open)}
+.demo output{display:block;font-weight:600;font-size:1.05rem;color:var(--ink3);margin-top:16px}.demo output.short{color:var(--warn)}
+.demo label{display:block;font-weight:600;font-size:16px}
+.demo input{width:100%;height:32px;margin:8px 0 0;accent-color:var(--green);cursor:pointer}
+.demo small{display:block;font-size:15px;line-height:1.5;color:var(--ink3);margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.55}
+th,td{text-align:left;vertical-align:top;padding:14px 22px 14px 0;border-top:1px solid #CBD8D0;color:var(--ink2)}
+thead th{border-top:0;font-weight:600;color:var(--ink3);font-size:15px}tbody th{color:var(--ink);font-weight:600;width:18%}tbody td:nth-child(2){width:43%}
+@media(max-width:640px){thead{display:none}tr{display:block;border-top:1px solid #CBD8D0;padding:14px 0}th,td{display:block;border:0;padding:0}tbody th,tbody td:nth-child(2){width:auto}td+td::before{content:"Why: ";font-weight:600;color:var(--ink)}td+td{margin-top:6px}}
+.notes{display:grid;gap:0 44px;margin:28px 0 0}
+@media(min-width:800px){.notes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.notes div{border-top:1px solid var(--line);padding:16px 0 22px}
+.notes dt{font-weight:600}.notes dd{margin:4px 0 0;color:var(--ink2)}
+.pair{display:grid;gap:24px clamp(20px,3vw,40px);align-items:start}
+@media(min-width:700px){.pair{grid-template-columns:minmax(0,2.35fr) minmax(0,.58fr)}}
+@media(max-width:699px){.pair figure:last-child{max-width:260px}}
+.parts,.parts .wide{display:grid;gap:28px clamp(20px,3vw,40px);align-items:start}
+@media(min-width:800px){.parts{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+.parts img{padding:14px}
+.made{display:grid;gap:16px;margin-top:28px}
+@media(min-width:800px){.made{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
+.made div{border-radius:20px;padding:clamp(20px,3vw,32px);background:var(--soft)}.made div+div{background:var(--sand)}
+.made p{margin-top:10px}
+.end{background:var(--green);color:#fff}.end p,.end .plain li{color:#DDF5E7}.end .plain li{border-color:rgba(255,255,255,.22)}.end .plain li b{color:#fff}
+footer{padding-block:34px 48px;font-size:16px}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}footer a{font-weight:500}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in"><a href="https://dkiplikurniawan.github.io/#voldo">← Dul Kipli Kurniawan, portfolio</a><a href="calmquest.html">Next case study: CALMQUEST</a></div></header>
+<main id="main">
+<div class="hero"><div class="in">
+  <h1>A volunteer tool that shows who is still missing</h1>
+  <p>VOLDO is my volunteer app for phones. This concept adds the web side, where organizers publish a program, choose volunteers and see which shifts are short of people.</p>
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Product designer, with AI support</dd></div>
+    <div><dt>When</dt><dd>December 2026</dd></div>
+    <div><dt>Made in</dt><dd>Figma, with variables, Auto Layout and component variants</dd></div>
+    <div><dt>Status</dt><dd>Concept, not built and not yet tested</dd></div>
+  </dl>
+</div></div>
+<div class="cut"><figure class="in">
+  <img src="assets/voldo-web/dashboard.webp" width="1920" height="1567" alt="Organizer dashboard titled Two shifts still need people this week. Below it are four totals, a list of shifts with one mark per person, a list of applications, a table of programs and a bar chart of hours per week.">
+  <figcaption>The dashboard on a Wednesday. People, programs and numbers are sample data.</figcaption>
+</figure></div>
+
+<section><div class="in two">
+  <div>
+    <h2>The problem</h2>
+    <p>Volunteer programs run on shifts. A shift that is two people short tomorrow matters more than any monthly total, but both often get the same space on a dashboard.</p>
+    <p>The phone app already has an organizer role. Planning a whole week, reading applications and writing a program page need more room than a phone gives.</p>
+  </div>
+  <div>
+    <h3>What this design assumes</h3>
+    <ul class="plain">
+      <li><b>Small teams.</b> A few people run everything, and none of them is a web designer.</li>
+      <li><b>Several programs at once.</b> The coming week matters more than any single program.</li>
+      <li><b>Volunteers arrive from the app.</b> What an organizer publishes has to match the card volunteers see there.</li>
+      <li><b>Still assumptions.</b> No organizer has reviewed them yet.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="soft"><div class="in">
+  <h2>One mark for one person</h2>
+  <p>Every open spot is drawn as a person who is not there yet, so nobody has to work out what "75% full" means. The same mark appears on the dashboard, the landing page and the phone layout.</p>
+  <div class="demo">
+    <div><ul class="crowd" id="crowd" aria-hidden="true"></ul><output id="note" for="have" class="short">3 more needed</output></div>
+    <div><label for="have">People signed up</label><input id="have" type="range" min="0" max="12" value="9"><small>Try it. The shift needs 12 people.</small></div>
+  </div>
+  <div class="gap">
+  <table>
+    <thead><tr><th scope="col">Decision</th><th scope="col">How it works</th><th scope="col">Why</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Title</th><td>The page title is the finding: "Two shifts still need people this week."</td><td>One line tells an organizer if anything needs doing.</td></tr>
+      <tr><th scope="row">Order</th><td>Shifts that need people come first, even when a full shift happens sooner.</td><td>The next action is always at the top.</td></tr>
+      <tr><th scope="row">Button</th><td>A short shift offers Invite. A full shift offers Message.</td><td>The action follows the state of the shift.</td></tr>
+      <tr><th scope="row">Open spots</th><td>They have an orange outline and a written count next to them.</td><td>The meaning never depends on color alone.</td></tr>
+      <tr><th scope="row">Applications</th><td>Approve or decline in the list, with the program and past shifts in view.</td><td>A simple decision should not need a second page.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <h2>A page editor for people who do not design pages</h2>
+  <p>Blocks are on the left, the real page is in the middle, and the panel on the right changes only the block that is selected.</p>
+  <figure class="gap"><img src="assets/voldo-web/editor.webp" width="1920" height="1366" loading="lazy" alt="Page editor. A Meeting point block is being dragged from the library to a drop zone below the schedule. The right panel shows the schedule settings and a checklist where four of five items are done."><figcaption>A missing meeting point is being dragged into place.</figcaption></figure>
+  <dl class="notes">
+    <div><dt>Blocks are named after content</dt><dd>Schedule, Meeting point and What to bring. There are no columns or containers to learn.</dd></div>
+    <div><dt>The checklist points to the gap</dt><dd>Finished items turn quiet. The one that is missing stays bold until it is done.</dd></div>
+    <div><dt>Settings stay short</dt><dd>Day, hours and people needed belong to the selected schedule, so nothing else is in the way.</dd></div>
+    <div><dt>Dragging is not the only way to reorder</dt><dd>The selected block has its own buttons to move up, move down, copy and delete.</dd></div>
+  </dl>
+</div></section>
+
+<section class="soft"><div class="in">
+  <h2>The landing page shows the product at work</h2>
+  <p>The headline names one Saturday, the twelve marks show it, and the dashboard follows right below. On a phone the dashboard becomes a short list of shifts, because a shrunken desktop screen would be too small to read.</p>
+  <div class="pair gap">
+    <figure><img src="assets/voldo-web/landing.webp" width="1600" height="1244" loading="lazy" alt="Desktop landing page on deep green. The headline reads Three more people and Saturday is covered, next to twelve person marks, nine filled and three outlined. The dashboard sits below."><figcaption><b>Desktop.</b> The first screen of the page.</figcaption></figure>
+    <figure><img src="assets/voldo-web/landing-phone.webp" width="640" height="1931" loading="lazy" alt="Phone landing page with the same headline, two full-width buttons, the twelve marks in two rows and a list of three shifts."><figcaption><b>Phone.</b> Three shifts replace the dashboard.</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <h2>The parts behind the screens</h2>
+  <p>The Figma file has 18 component sets with 66 variants. Colors and spacing come from variables, so one change reaches every screen.</p>
+  <div class="parts gap">
+    <figure><img src="assets/voldo-web/buttons.webp" width="1492" height="544" loading="lazy" alt="Button component with four types, two sizes and three states."><figcaption><b>Button.</b> Four types, two sizes, and default, hover and disabled states.</figcaption></figure>
+    <div class="wide">
+      <figure><img src="assets/voldo-web/shift-row.webp" width="1630" height="375" loading="lazy" alt="Shift row component in two states: needs people, with three open marks and an Invite button, and full, with a Message button."><figcaption><b>Shift row.</b> Switching the variant changes the marks, the words and the button together.</figcaption></figure>
+      <figure><img src="assets/voldo-web/block-tile.webp" width="1420" height="140" loading="lazy" alt="Block tile component in default, hover and dragging states."><figcaption><b>Block tile.</b> Default, hover and dragging.</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+  <h2>How AI was used</h2>
+  <div class="made">
+    <div><h3>From my phone design</h3><p>The product idea, the volunteer side, the colors, the logo, the pill buttons and the program card.</p></div>
+    <div><h3>Drafted with an AI assistant</h3><p>The first version of these web screens, the component library, the interface text and this page. Each layout was rendered and checked, the sample numbers were made to agree between screens, and text contrast was measured at 4.9:1 or higher.</p></div>
+  </div>
+</div></section>
+
+<section class="end"><div class="in two">
+  <div>
+    <h2>What is still open</h2>
+    <ul class="plain">
+      <li><b>No organizer has used it.</b> The first test is to find the shift that needs people, add a meeting point and approve one application.</li>
+      <li><b>The dashboard has no phone layout yet.</b> Only the landing page covers both sizes.</li>
+      <li><b>Adding a block needs a keyboard route.</b> Reordering has buttons, but adding still depends on dragging.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Known limits</h2>
+    <ul class="plain">
+      <li><b>One mark per person works for small shifts.</b> It was drawn for up to 12 people. A shift of 60 needs another form.</li>
+      <li><b>The orange outline is light on white.</b> It reaches 3.2:1, so the written count has to stay beside it.</li>
+    </ul>
+  </div>
+</div></section>
+</main>
+<footer><div class="in"><span>Dul Kipli Kurniawan, Medan, Indonesia · dkiplikurniawan@gmail.com</span><span><a href="https://dkiplikurniawan.github.io/">Portfolio</a> &nbsp; <a href="https://www.linkedin.com/in/dul-kipli-kurniawan-b82345376">LinkedIn</a> &nbsp; <a href="https://github.com/dkiplikurniawan">GitHub</a></span></div></footer>
+<script>
+{const list=document.getElementById('crowd'),have=document.getElementById('have'),note=document.getElementById('note');
+list.innerHTML='<li><svg viewBox="0 0 12 20"><circle cx="6" cy="4" r="3.4"/><path d="M.6 16.2a5.4 5.4 0 0 1 10.8 0v1.8a1.4 1.4 0 0 1-1.4 1.4H2A1.4 1.4 0 0 1 .6 18z"/></svg></li>'.repeat(12);
+const draw=()=>{const n=+have.value,left=12-n;[...list.children].forEach((li,i)=>li.classList.toggle('off',i>=n));note.textContent=left?left+' more needed':'All 12 spots filled';note.classList.toggle('short',left>0);have.setAttribute('aria-valuetext',n+' of 12, '+note.textContent)};
+have.addEventListener('input',draw);draw()}
+</script>
+</body>
+</html>

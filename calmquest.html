@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" data-page="calmquest-case">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CALMQUEST case study</title>
+<meta name="description" content="How I redesigned the interface of CALMQUEST, a relaxing 2D game, so it stopped asking for attention: problem, constraints, decisions, iterations and what is still open.">
+<link rel="canonical" href="https://dkiplikurniawan.github.io/calmquest.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Making a relaxing game stop asking for attention">
+<meta property="og:description" content="Product design case study: how I redesigned the interface of CALMQUEST.">
+<meta property="og:url" content="https://dkiplikurniawan.github.io/calmquest.html">
+<meta property="og:image" content="https://dkiplikurniawan.github.io/assets/calmquest-case/play-after.webp">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FBF9F5;--soft:#F3EFF9;--ink:#18181B;--ink2:#3F3F46;--ink3:#5B5B66;--line:#E2DEE9;--violet:#43386B;--violet2:#5D4F8A;--lav:#C3B1E1;--gold:#FFD166;--cream:#FFF6E5;--focus:#2563EB}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Outfit",system-ui,sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5vw,3.25rem)}h2{font-size:clamp(1.6rem,3.2vw,2.15rem)}h3{font-size:1.15rem;letter-spacing:-.01em;line-height:1.3}
+p{margin:0;max-width:66ch;color:var(--ink2)}p+p{margin-top:.85em}
+a{color:inherit;text-underline-offset:3px}
+:where(a,input):focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+img{display:block;width:100%;height:auto}
+.in{width:min(1120px,100% - 2*max(5vw,16px));margin-inline:auto}
+section{padding-block:clamp(40px,6vw,76px)}
+section.soft{background:var(--soft)}
+figure{margin:0}figure img{border-radius:10px;border:1px solid var(--line)}
+figcaption{font-size:15px;line-height:1.45;color:var(--ink3);margin-top:10px;max-width:60ch}
+figcaption b{color:var(--ink)}
+.two{display:grid;gap:clamp(20px,3vw,36px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gap{margin-top:clamp(24px,3.5vw,40px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.skip{position:absolute;left:16px;top:-60px;background:#fff;color:var(--ink);padding:10px 16px;border-radius:8px;z-index:9}.skip:focus{top:12px}
+.bar{background:var(--violet);color:#fff;font-size:15px}
+.bar .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding-block:14px}
+.bar a{padding-block:6px;text-decoration:none;font-weight:500}.bar a:hover{text-decoration:underline}
+.hero{background:var(--violet);color:#fff;padding-block:clamp(20px,3vw,36px) 0}
+.hero p{color:#E9E3F5;font-size:clamp(1.05rem,1.6vw,1.2rem);margin-top:18px;max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin:26px 0 0;padding-bottom:clamp(26px,4vw,40px);font-size:15px;line-height:1.45}
+@media(min-width:800px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.facts dt{color:var(--lav)}.facts dd{margin:2px 0 0;color:#fff}
+.cut{background:linear-gradient(var(--violet) 62%,var(--bg) 62%)}
+.cmp{--x:80%;position:relative;border-radius:12px;overflow:hidden;box-shadow:0 18px 44px rgba(38,28,74,.32);aspect-ratio:16/9;background:#4f8a78;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;height:100%;object-fit:cover}
+.cmp .old{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--gold);pointer-events:none}
+.cmp i::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%2326324d' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 15l-7 7 7 7M27 15l7 7-7 7'/%3E%3C/svg%3E")}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:4px}
+.cmp span{position:absolute;bottom:12px;font-size:14px;font-weight:600;line-height:1;padding:8px 12px;border-radius:6px;pointer-events:none;background:#26324d;color:#fff}
+.cmp .b{left:calc(var(--x) - 14px);transform:translateX(-100%)}.cmp .a{left:calc(var(--x) + 14px)}
+@media(max-width:600px){.cmp span{font-size:13px;padding:6px 9px;bottom:8px}.cmp .b{left:calc(var(--x) - 8px)}.cmp .a{left:calc(var(--x) + 8px)}}
+.hint{font-size:15px;color:var(--ink3);margin-top:14px}
+</style>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in"><a href="https://dkiplikurniawan.github.io/#calmquest">← Dul Kipli Kurniawan, portfolio</a><a href="https://github.com/dkiplikurniawan/calmquest">Source on GitHub</a></div></header>
+<main id="main">
+<div class="hero"><div class="in">
+  <h1>Making a relaxing game stop asking for attention</h1>
+  <p>CALMQUEST is a cozy 2D game for unwinding after work. Its world was calm, but its interface was not. I redesigned the play screen, the start of the game and one activity so the interface steps back until it is needed.</p>
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Solo designer and developer</dd></div>
+    <div><dt>When</dt><dd>October 2026, version 0.3.1 to 0.4.0</dd></div>
+    <div><dt>Built with</dt><dd>Godot, with AI tools supporting development</dd></div>
+    <div><dt>Status</dt><dd>Working prototype, not yet tested with players</dd></div>
+  </dl>
+</div></div>
+<div class="cut"><div class="in">
+  <div class="cmp" id="cmp">
+    <img src="assets/calmquest-case/play-after.webp" width="1280" height="720" alt="After: the same forest scene with one quest panel at the top left and a small sun arc at the top right.">
+    <img class="old" src="assets/calmquest-case/play-before.webp" width="1280" height="720" alt="Before: a forest scene with a quest panel, a compass panel, four buttons, a clock and a large banner above the character.">
+    <i></i><span class="b">Before</span><span class="a">After</span>
+    <input id="split" type="range" min="4" max="96" value="80" aria-label="Compare before and after. Higher values show more of the old design.">
+  </div>
+  <p class="hint">Drag the handle to compare the same scene in both versions.</p>
+</div></div>
+
+<section><div class="in two">
+  <div>
+    <h2>The problem</h2>
+    <p style="margin-top:16px">The game has no timers, no lives and no way to lose. Yet players saw seven panels along the top of the screen at all times, met a long form before they could play, and lost sight of the lake whenever they went fishing.</p>
+    <p>Each element was useful on its own. Together they made a quiet place feel like a tool.</p>
+  </div>
+  <div>
+    <h3>What I had to work within</h3>
+    <style>.plain{margin:14px 0 0;padding:0;list-style:none}.plain li{padding:12px 0;border-top:1px solid var(--line);color:var(--ink2)}.plain li b{color:var(--ink)}</style>
+    <ul class="plain">
+      <li><b>Two kinds of user.</b> People who play to relax, and a researcher who will run study sessions on the same build.</li>
+      <li><b>Three input methods.</b> Keyboard, mouse and gamepad all had to keep working.</li>
+      <li><b>Two languages.</b> Every label had to fit in English and Indonesian.</li>
+      <li><b>No loss of function.</b> Nothing could disappear just because it was less visible.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="soft"><div class="in">
+  <h2>The play screen: from seven fixed panels to two</h2>
+  <p style="margin-top:16px">I asked one question of every panel: does the player need this now, or only sometimes? Only the current goal and the time of day passed. The rest moved to the moment they are useful.</p>
+  <style>
+  .count{display:grid;gap:14px;margin-top:28px}
+  .count div{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 20px;align-items:center}
+  @media(min-width:700px){.count div{grid-template-columns:150px minmax(0,1fr)}}
+  .count strong{font:500 1.05rem/1.3 "Outfit",sans-serif}
+  .count ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .count li{background:#fff;border:1.5px solid var(--violet2);border-radius:8px;padding:7px 12px;font-size:15px;line-height:1.3}
+  .count .now li{background:var(--violet);border-color:var(--violet);color:#fff}
+  table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}
+  th,td{text-align:left;vertical-align:top;padding:13px 18px 13px 0;border-top:1px solid #D5CDE4;color:var(--ink2)}
+  thead th{border-top:0;font-weight:600;color:var(--ink);font-size:15px}tbody th{color:var(--ink);font-weight:600;width:21%}tbody td:nth-child(2){width:38%}
+  @media(max-width:640px){thead{display:none}tr{display:block;border-top:1px solid #D5CDE4;padding:14px 0}th,td{display:block;border:0;padding:0}tbody th,tbody td:nth-child(2){width:auto}td+td::before{content:"Why: ";font-weight:600;color:var(--ink)}td+td{margin-top:6px}}
+  </style>
+  <div class="count">
+    <div><strong>Before, always on</strong><ul><li>Quest</li><li>Compass</li><li>Mode</li><li>Ask Lumi (H)</li><li>Journal (J)</li><li>Pause (Esc)</li><li>Clock</li></ul></div>
+    <div class="now"><strong>After, always on</strong><ul><li>Quest with direction</li><li>Sun arc with day</li></ul></div>
+  </div>
+  <p class="hint">The item bar at the bottom stays, and now fades when it is not in use.</p>
+  <div class="gap">
+  <table>
+    <thead><tr><th scope="col">What changed</th><th scope="col">How it works now</th><th scope="col">Why</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Buttons</th><td>One small menu icon appears when the mouse moves. The keys still work.</td><td>Only mouse users need something to click.</td></tr>
+      <tr><th scope="row">Key hints</th><td>A hint shows when a control first becomes useful, or after 45 seconds without input. Players can choose Always, Sometimes or Never.</td><td>Hiding controls can leave people stuck, so the hint has to come back by itself.</td></tr>
+      <tr><th scope="row">Quest panel</th><td>The compass is now its last line. It fades while walking and returns when the quest changes.</td><td>The two panels answered one question: where do I go next?</td></tr>
+      <tr><th scope="row">Clock</th><td>A sun or moon moves along an arc. The exact time is in the mouse menu.</td><td>Day or night matters in play. Minutes do not.</td></tr>
+      <tr><th scope="row">Messages</th><td>Pickups within two seconds merge into one line, with two messages at most.</td><td>Gathering used to stack a message for every item.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <h2>The start: one form became two separate paths</h2>
+  <p style="margin-top:16px">The old start screen asked about stress, game mode and data consent together, because it served players and the researcher at once. I split it by role. Each person now sees only the questions meant for them.</p>
+  <style>
+  .start{display:grid;gap:clamp(20px,3vw,32px);margin-top:28px}
+  @media(min-width:800px){.start{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .lanes{display:grid;gap:18px;margin-top:clamp(28px,4vw,44px)}
+  .lane{background:var(--soft);border-radius:12px;padding:18px clamp(14px,2vw,22px) 20px}
+  .lane.r{background:#FFF3DA}
+  .lane ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+  @media(min-width:900px){.lane ol{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}}
+  .lane li{position:relative;background:#fff;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.45;color:var(--ink2)}
+  .lane li b{display:block;color:var(--ink);font-size:16px}
+  @media(min-width:900px){.lane li+li::before{content:"";position:absolute;left:-18px;top:50%;width:10px;height:10px;margin-top:-5px;border:solid var(--violet2);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}}
+  </style>
+  <div class="start">
+    <figure><img src="assets/calmquest-case/start-before.webp" width="1280" height="720" loading="lazy" alt="Before: a full-screen form with a 0 to 10 stress slider, three game modes, a consent checkbox and a privacy button, with more below the scroll."><figcaption><b>Before.</b> Everyone met this form first, and it did not fit on one screen.</figcaption></figure>
+    <figure><img src="assets/calmquest-case/start-mode.webp" width="1280" height="720" loading="lazy" alt="After: a small card over the game world asking How should Lumeria feel, with Gentle, Balanced and Playful."><figcaption><b>After, step one.</b> One choice, with a safe default, inside the game world.</figcaption></figure>
+    <figure><img src="assets/calmquest-case/start-mood.webp" width="1280" height="720" loading="lazy" alt="After: a small card asking How are you feeling right now, with five faces, Skip and Don't ask again."><figcaption><b>After, step two.</b> Optional, and easy to turn off for good.</figcaption></figure>
+  </div>
+  <div class="lanes">
+    <div class="lane"><h3>Player</h3><ol>
+      <li><b>Choose a journey</b>Returning players continue right away and skip the rest.</li>
+      <li><b>Pick a mode</b>Balanced is already selected. It can be changed any time.</li>
+      <li><b>Mood check</b>Answer, skip, or never be asked again. Nothing is stored by default.</li>
+      <li><b>Play</b>No consent question, because no research data is collected.</li>
+    </ol></div>
+    <div class="lane r"><h3>Researcher</h3><ol>
+      <li><b>Study setup</b>Participant code, session length and language. A wrong code explains the right format.</li>
+      <li><b>Check-in and consent</b>The consent box starts empty and must be ticked each session.</li>
+      <li><b>Timed session</b>No countdown is shown. The game waits for open dialogs before it ends.</li>
+      <li><b>Reflection</b>Results use neutral wording. Without consent, no file is written.</li>
+    </ol></div>
+  </div>
+</div></section>
+
+<section class="soft"><div class="in">
+  <h2>Fishing: keep the lake in view</h2>
+  <p style="margin-top:16px">Fishing opened a large panel over a darkened world, with a small drawing of water inside it. The real lake was right behind. I moved the line and float into the world and kept only a small bar beside the player.</p>
+  <div class="two gap">
+    <figure><img src="assets/calmquest-case/fishing-before.webp" width="1280" height="720" loading="lazy" alt="Before: a fishing dialog covers the centre of the screen and the world behind it is darkened."><figcaption><b>Before.</b> The panel covered the place the player came to enjoy.</figcaption></figure>
+    <figure><img src="assets/calmquest-case/fishing-after.webp" width="1280" height="720" loading="lazy" alt="After: the player stands at the lake in full light with a small fishing bar beside them."><figcaption><b>After.</b> Same rules and controls. The bar grows when larger text or high contrast is on.</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <h2>What broke when I checked it</h2>
+  <p style="margin-top:16px">After each pass I captured the screens again and looked for collisions. The first version of the new layout created problems of its own.</p>
+  <style>
+  .fix{display:grid;gap:0 36px;margin:26px 0 0}
+  @media(min-width:800px){.fix{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .fix div{border-top:1px solid var(--line);padding:16px 0 20px}
+  .fix dt{font-weight:600}.fix dd{margin:4px 0 0;color:var(--ink2)}
+  </style>
+  <dl class="fix">
+    <div><dt>Messages covered the player indoors</dt><dd>The camera stops at room edges, so the player is not always in the center. Messages now follow the player's real position on screen.</dd></div>
+    <div><dt>The fishing bar covered messages and an old prompt</dt><dd>Prompts now hide while another panel is open, and messages move above the player when the space below is taken.</dd></div>
+    <div><dt>Region titles ran into the quest panel</dt><dd>Titles now sit below the panel if they would touch it, and long names shrink to fit.</dd></div>
+    <div><dt>A study session could end while the player was sitting</dt><dd>Sitting hides the interface, so the closing message would have been invisible. The character now stands up first.</dd></div>
+  </dl>
+</div></section>
+
+<section class="soft"><div class="in two" style="align-items:center">
+  <div>
+    <h2>Calm for more people</h2>
+    <ul class="plain">
+      <li><b>Not by color alone.</b> The five moods differ in brows, eyes and mouth, and each has a text label.</li>
+      <li><b>Less motion.</b> One setting reduces movement across the game, including menus and weather.</li>
+      <li><b>Easier to read.</b> Text size, high contrast and interface scale can be adjusted separately.</li>
+      <li><b>Own controls.</b> Keys can be remapped, and hints always show the current key.</li>
+    </ul>
+  </div>
+  <figure><img src="assets/calmquest-case/faces.webp" width="1180" height="246" loading="lazy" alt="Five drawn faces labelled Tense, Uneasy, Okay, Calm and Peaceful, each with a different expression."><figcaption>The mood check can be understood without seeing the colors.</figcaption></figure>
+</div></section>
+
+<style>
+.open{background:var(--violet);color:#fff}.open p,.open li{color:#E9E3F5}.open .plain li{border-color:rgba(255,255,255,.22);color:#E9E3F5}.open .plain li b{color:#fff}
+</style>
+<section class="open"><div class="in two">
+  <div>
+    <h2>What is still open</h2>
+    <ul class="plain">
+      <li><b>No player has tested it yet.</b> I checked it with screenshots and automated tests, which cannot tell me if it feels calm. I also had no physical gamepad to try. Next is a usability test with 5 to 8 adults.</li>
+      <li><b>The day label is hard to read on dark trees.</b> You can see it in the first comparison. It needs a backing or an outline.</li>
+      <li><b>Messages can still cover an object.</b> In the same scene they sit on the stone the player has just found.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What I learned</h2>
+    <ul class="plain">
+      <li><b>Hiding something is only half of the design.</b> The other half is deciding when it returns.</li>
+      <li><b>A crowded screen can mean mixed roles.</b> Splitting players from researchers removed more than restyling the form would have.</li>
+      <li><b>A quieter layout needs stricter rules.</b> With fewer fixed panels, everything that does appear needs a clear place and a limit.</li>
+    </ul>
+  </div>
+</div></section>
+</main>
+
+<style>footer{padding-block:34px 48px;font-size:16px}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}footer a{font-weight:500}</style>
+<footer><div class="in"><span>Dul Kipli Kurniawan, Medan, Indonesia · dkiplikurniawan@gmail.com</span><span><a href="https://dkiplikurniawan.github.io/">Portfolio</a> &nbsp; <a href="https://www.linkedin.com/in/dul-kipli-kurniawan-b82345376">LinkedIn</a> &nbsp; <a href="https://github.com/dkiplikurniawan/calmquest">GitHub</a></span></div></footer>
+<script>{const s=document.getElementById('split'),c=document.getElementById('cmp');const f=()=>c.style.setProperty('--x',s.value+'%');s.addEventListener('input',f);f()}</script>
+</body>
+</html>

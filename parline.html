@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-page="parline-case">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParLine case study — Dul Kipli Kurniawan</title>
+<meta name="description" content="ParLine: an offline-first Flutter app for stock counts and calibrated restock orders in a multi-branch café and bakery chain. Product design, Flutter, FastAPI and forecasting by Dul Kipli Kurniawan. Simulated data.">
+<link rel="canonical" href="https://dkiplikurniawan.github.io/parline.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ParLine: no lost counts, no blind orders">
+<meta property="og:description" content="Offline-first stock counts and restock orders that show their range and their reasons. Solo project: design, Flutter app, API and forecasting.">
+<meta property="og:url" content="https://dkiplikurniawan.github.io/parline.html">
+<meta property="og:image" content="https://dkiplikurniawan.github.io/assets/parline/hero-1600.webp">
+<meta name="theme-color" content="#B93815">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#F8F4F1;--peach:#FFF1EA;--ink:#1A1411;--ink2:#4A3F3A;--ink3:#6B5F59;--line:#ECE4DF;--brand:#B93815;--brand-d:#9F2F10;--on-brand:#FFE3D6;--pink:#C11574;--focus:#2563EB}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.14;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5.4vw,3.7rem);max-width:16ch;font-weight:800}h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}h3{font-size:1.12rem;letter-spacing:-.01em;line-height:1.35}
+p{margin:0;max-width:66ch;color:var(--ink2)}p+p{margin-top:.85em}h2+p{margin-top:16px}
+a{color:inherit;text-underline-offset:3px}
+:where(a,button,video,[tabindex]):focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+img,video{display:block;max-width:100%;height:auto}
+.in{width:min(1140px,100% - 2*max(5vw,16px));margin-inline:auto}
+section{padding-block:clamp(48px,7vw,92px)}
+.soft{background:var(--soft)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+figure{margin:0}
+figcaption{font-size:15px;line-height:1.5;color:var(--ink3);margin-top:12px;max-width:62ch}
+figcaption b{color:var(--ink)}
+.gap{margin-top:clamp(28px,4vw,44px)}
+.two{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.skip{position:absolute;left:16px;top:-60px;background:#fff;color:var(--ink);padding:10px 16px;border-radius:8px;z-index:9}.skip:focus{top:12px}
+.bar{background:var(--brand-d);color:#fff;font-size:15px}
+.bar .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding-block:14px}
+.bar a{padding-block:6px;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.hero{background:linear-gradient(160deg,var(--brand-d),var(--brand) 70%);color:#fff;padding-block:clamp(36px,5vw,64px) 0}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:14px;font-weight:600;margin-bottom:22px}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:#7CE0A8}
+.hero p{color:var(--on-brand);font-size:clamp(1.05rem,1.6vw,1.22rem);margin-top:20px;max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin:32px 0 0;padding-bottom:clamp(30px,4vw,48px);font-size:15px;line-height:1.45}
+@media(min-width:820px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.facts dt{color:var(--on-brand)}.facts dd{margin:2px 0 0;color:#fff;font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none}
+.btn-w{background:#fff;color:var(--brand-d)}.btn-w:hover{background:var(--peach)}
+.btn-o{border:1.5px solid rgba(255,255,255,.6);color:#fff}.btn-o:hover{background:rgba(255,255,255,.1)}
+.btn-d{background:var(--ink);color:#fff}.btn-d:hover{background:#3a302b}
+.btn-l{border:1.5px solid var(--line);color:var(--ink);background:#fff}.btn-l:hover{border-color:var(--ink3)}
+.cut{background:linear-gradient(var(--brand) 50%,var(--bg) 50%)}
+.cut img{border-radius:22px;box-shadow:0 4px 12px rgba(90,30,10,.12),0 30px 80px rgba(90,30,10,.22);background:#F3F4F7}
+.nums{display:grid;gap:0;grid-template-columns:repeat(2,minmax(0,1fr));margin:30px 0 0;border-top:1px solid var(--line)}
+@media(min-width:900px){.nums{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.nums div{padding:22px 18px 22px 0;border-bottom:1px solid var(--line)}
+.nums dt{font-size:clamp(2rem,3.6vw,2.7rem);font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1}
+.nums dt small{font-size:.5em;font-weight:700;margin-left:2px}
+.nums dd{margin:10px 0 0;font-size:15px;line-height:1.45;color:var(--ink2)}
+.note{font-size:15px;color:var(--ink3);margin-top:16px}
+.plain{margin:14px 0 0;padding:0;list-style:none}.plain li{padding:13px 0;border-top:1px solid var(--line);color:var(--ink2)}.plain li b{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.55}
+th,td{text-align:left;vertical-align:top;padding:14px 22px 14px 0;border-top:1px solid #E2D6CF;color:var(--ink2)}
+thead th{border-top:0;font-weight:600;color:var(--ink3);font-size:15px}tbody th{color:var(--ink);font-weight:700;width:30%}tbody td:nth-child(2){width:26%}
+@media(max-width:700px){thead{display:none}tr{display:block;border-top:1px solid #E2D6CF;padding:14px 0}th,td{display:block;border:0;padding:0}tbody th,tbody td:nth-child(2){width:auto}td:nth-of-type(1)::before{content:"Instead of: ";font-weight:600;color:var(--ink)}td:nth-of-type(2)::before{content:"Why: ";font-weight:600;color:var(--ink)}td{margin-top:6px}}
+.flow{display:grid;gap:clamp(28px,5vw,64px);align-items:center}
+@media(min-width:820px){.flow{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.flow video{width:min(320px,80vw);margin-inline:auto;border-radius:28px;box-shadow:0 30px 70px rgba(60,20,5,.22)}
+.steps{counter-reset:s;list-style:none;margin:20px 0 0;padding:0}
+.steps li{counter-increment:s;position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line);color:var(--ink2)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:var(--peach);color:var(--brand-d);font-weight:800;font-size:14px;display:grid;place-items:center}
+.steps li b{color:var(--ink)}
+.screens{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:28px;scrollbar-width:thin}
+.screens figure{flex:0 0 clamp(170px,22vw,240px);scroll-snap-align:start}
+.screens img{border-radius:0;filter:drop-shadow(0 14px 22px rgba(60,20,5,.14))}
+.screens figcaption{font-size:14px;margin-top:6px}
+.group-label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:36px;padding-top:16px;border-top:1px solid var(--line)}
+.group-label h3{font-size:1.05rem}.group-label span{font-size:14px;color:var(--ink3)}
+.chart{margin-top:22px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr) 4.2rem;gap:12px;align-items:center;font-size:15px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) 4rem}.row .track{grid-column:1/-1;grid-row:2}}
+.row span:first-child{color:var(--ink2)}
+.row.best span:first-child{color:var(--ink);font-weight:700}
+.track{position:relative;height:14px;border-radius:7px;background:#F1E8E3}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:7px;background:#C8B6AD;width:var(--w)}
+.best .track i{background:var(--brand)}
+.track .target{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed var(--ink);left:var(--t)}
+.row output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right;color:var(--ink)}
+.legend{font-size:14px;color:var(--ink3);margin-top:12px}
+.cards{display:grid;gap:16px;margin-top:28px}
+@media(min-width:820px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cards div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.cards h3{margin-bottom:8px}.cards p{font-size:16px}
+.shot img{border-radius:14px;border:1px solid var(--line)}
+.stack{display:grid;gap:0;margin-top:24px}
+.stack div{display:grid;gap:4px 24px;padding:14px 0;border-top:1px solid var(--line)}
+@media(min-width:760px){.stack div{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
+.stack dt{font-weight:700}.stack dd{margin:0;color:var(--ink2)}
+.end{background:var(--ink);color:#fff}.end h2{color:#fff}.end p,.end .plain li{color:#E9DCD5}.end .plain li{border-color:rgba(255,255,255,.18)}.end .plain li b{color:#fff}
+.end .cta{margin-top:40px}
+footer{padding-block:34px 48px;font-size:16px}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}footer a{font-weight:600}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in"><a href="./#parline">← Dul Kipli Kurniawan, portfolio</a><a href="kd-flore.html">Next case study: K&amp;D FLORÉ →</a></div></header>
+<main id="main">
+<div class="hero"><div class="in">
+  <p class="chip">Working demo · simulated data</p>
+  <h1>No lost counts, no blind orders</h1>
+  <p>ParLine is an offline-first app for a multi-branch café, bakery and convenience chain. Store staff count stock even when the Wi-Fi drops, and area managers approve restock orders that show their likely range and the reasons behind them.</p>
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Solo: product and UX design, Flutter app, API, data and forecasting</dd></div>
+    <div><dt>When</dt><dd>December 2026</dd></div>
+    <div><dt>Built with</dt><dd>Flutter, Riverpod, Drift · FastAPI, DuckDB · LightGBM · Streamlit</dd></div>
+    <div><dt>Status</dt><dd>Runs end to end on simulated data. Usability test not run yet.</dd></div>
+  </dl>
+</div></div>
+<div class="cut"><figure class="in">
+  <img src="assets/parline/hero-1600.webp" srcset="assets/parline/hero-900.webp 900w, assets/parline/hero-1600.webp 1600w" sizes="(min-width: 1180px) 1140px, 92vw" width="1600" height="831" alt="Four ParLine phone screens: the staff home with 27 of 50 items needing attention, the conflict sheet asking Keep my count or Use server count, a recommended order of 60 croissants with a likely need of 170 to 265 over 7 days, and the manager overview with IDR 10.5 million at risk across five branches.">
+  <figcaption>Staff home, the offline conflict sheet, a recommended order with its range, and the manager overview. Every branch, product and number is simulated.</figcaption>
+</figure></div>
+
+<section><div class="in two">
+  <div>
+    <p class="eyebrow">The problem</p>
+    <h2>Two people stop trusting tools that fail them</h2>
+    <p>Small chains that sell perishables lose money in two opposite ways: shelves run empty before the next delivery, and fresh items expire unsold.</p>
+    <p>Between those two costs sit a shift lead who counts stock on weak Wi-Fi, and an area manager who approves orders for five branches from a phone every morning.</p>
+  </div>
+  <div>
+    <h3>Who it is for</h3>
+    <ul class="plain">
+      <li><b>Rina, branch shift lead.</b> Counts bakery and chilled items before the morning delivery, often one-handed. If a count fails to save, she recounts or gives up on the app.</li>
+      <li><b>Dimas, area manager.</b> A bare “order 60” hides how uncertain that number is, so he either accepts it blindly or overrides it by gut feel.</li>
+      <li><b>Both are assumptions.</b> They were written for this project, not drawn from research. The usability test plan is there to check them.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="soft"><div class="in">
+  <p class="eyebrow">At a glance</p>
+  <h2>What the project measures, and how</h2>
+  <dl class="nums">
+    <div><dt>91.1<small>%</small></dt><dd>7-day order windows covered at p90, with conformal calibration (target 90 %)</dd></div>
+    <div><dt>31.2<small>%</small></dt><dd>lower total cost than seasonal naive in the replay</dd></div>
+    <div><dt>1,418</dt><dd>parity cases holding the Dart order policy to the Python one</dd></div>
+    <div><dt>239</dt><dd>automated tests: 105 Flutter and 134 pytest, both in CI</dd></div>
+    <div><dt>2</dt><dd>languages, English and Bahasa Indonesia, switched live</dd></div>
+  </dl>
+  <p class="note">All results come from a deterministic simulator: 250 daily series (5 branches × 50 products) over two years. They show that the method works on a plausible generator, not how it would do for a real chain.</p>
+</div></section>
+
+<section><div class="in">
+  <p class="eyebrow">Design decisions</p>
+  <h2>Each choice was made against a simpler one</h2>
+  <div class="gap" role="region" aria-label="Design decisions table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">Decision</th><th scope="col">Instead of</th><th scope="col">Why</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Every count is saved on the phone first, with 5 seconds to Undo</th><td>Upload at once and show an error on failure</td><td>No count is lost to a dropped connection, and a sync pill always says where the count is.</td></tr>
+      <tr><th scope="row">A stale count asks: Keep my count, or Use server count</th><td>Last write wins</td><td>Silent overwrites are how inventory apps lose trust. Keep my count sends a new event, so the audit trail stays whole.</td></tr>
+      <tr><th scope="row">Every order shows its likely range and a “Why this number?” card</th><td>The quantity alone</td><td>A manager can question a number only when he sees its range and its drivers: payday, holidays, the shelf-life cap, the minimum order.</td></tr>
+      <tr><th scope="row">Two chart views: daily demand and stock cover</th><td>Stock and demand on one axis</td><td>Units on hand and units per day are different quantities. Stock cover answers “when do we run out?”</td></tr>
+      <tr><th scope="row">Brand orange deepened to #B93815, conflicts shown in pink</th><td>The bright orange of the reference shots</td><td>White text on the bright orange fails 4.5:1, and an orange “Needs review” badge would read as decoration.</td></tr>
+      <tr><th scope="row">Hero cards show only real counts and totals</th><td>Trend chips such as “+15 %”</td><td>The app has no time series behind those figures, so a trend chip would be a fake metric.</td></tr>
+      <tr><th scope="row">Layouts sized for Indonesian strings, tested at 1.3× text</th><td>English plus 30 %</td><td>Live language switching must never truncate a button or a badge.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<section class="soft"><div class="in flow">
+  <figure>
+    <video id="flow-video" src="assets/parline/offline-conflict-flow.mp4" width="420" height="742" autoplay muted loop playsinline aria-label="Screen recording of the offline flow, described in the six steps next to it."></video>
+    <figcaption style="text-align:center;margin-inline:auto">Rendered from the app in demo mode, no server needed.</figcaption>
+  </figure>
+  <div>
+    <p class="eyebrow">The offline flow</p>
+    <h2>A dropped connection is a normal state, not an error</h2>
+    <ol class="steps">
+      <li><b>The Wi-Fi drops,</b> and a banner says so.</li>
+      <li><b>Rina counts 9 Cinnamon Rolls.</b> The count is saved on the phone, with Undo for 5 seconds.</li>
+      <li><b>Back online,</b> the outbox uploads the count in an idempotent batch: a retried batch cannot count twice.</li>
+      <li><b>A manager recounted the same item meanwhile,</b> so the server answers <i>conflict</i>.</li>
+      <li><b>The app shows both numbers,</b> when each was counted and by whom, instead of overwriting one.</li>
+      <li><b>Keep my count</b> sends a new event that supersedes the old one. <b>Use server count</b> sends nothing.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <p class="eyebrow">Screens</p>
+  <h2>Fifteen screens, rendered from the app itself</h2>
+  <p>A widget test renders every screen in demo mode and a script frames them, so these images can be rebuilt after any UI change. Scroll sideways for more.</p>
+  <div class="group-label"><h3>Store staff</h3><span>Count, queue, resolve</span></div>
+  <div class="screens" tabindex="0" role="region" aria-label="Staff screens, scroll sideways">
+    <figure><img src="assets/parline/staff-home.webp" width="540" height="1132" loading="lazy" alt="Staff home: 27 of 50 items need attention, with tiles for critical, low, expiring and overstock items."><figcaption>What needs attention this shift</figcaption></figure>
+    <figure><img src="assets/parline/inventory.webp" width="540" height="1132" loading="lazy" alt="Inventory list with search, status filters and stock per item."><figcaption>Inventory with status filters</figcaption></figure>
+    <figure><img src="assets/parline/count-sheet.webp" width="540" height="1132" loading="lazy" alt="One-handed count sheet with large plus and minus buttons."><figcaption>One-handed count sheet</figcaption></figure>
+    <figure><img src="assets/parline/offline-queue.webp" width="540" height="1132" loading="lazy" alt="Offline banner and a queued count waiting to upload."><figcaption>Saved on the phone while offline</figcaption></figure>
+    <figure><img src="assets/parline/outbox-conflict.webp" width="540" height="1132" loading="lazy" alt="Outbox showing where each count is, with one count needing review."><figcaption>Outbox: where each count lives</figcaption></figure>
+    <figure><img src="assets/parline/conflict-sheet.webp" width="540" height="1132" loading="lazy" alt="Conflict sheet comparing your count of 9 with the server count of 4."><figcaption>Both counts, side by side</figcaption></figure>
+  </div>
+  <div class="group-label"><h3>Area manager</h3><span>Review, question, approve</span></div>
+  <div class="screens" tabindex="0" role="region" aria-label="Manager screens, scroll sideways">
+    <figure><img src="assets/parline/manager-overview.webp" width="540" height="1132" loading="lazy" alt="Manager overview: IDR 10.5 million at risk across five branches, branches sorted by money at risk."><figcaption>Branches by money at risk</figcaption></figure>
+    <figure><img src="assets/parline/branch-detail.webp" width="540" height="1132" loading="lazy" alt="Branch detail with critical items and an open draft order."><figcaption>One branch in detail</figcaption></figure>
+    <figure><img src="assets/parline/forecast-detail.webp" width="540" height="1132" loading="lazy" alt="Recommended order of 60 pieces with a chart of actual sales, expected demand and the likely range."><figcaption>Recommended order with its range</figcaption></figure>
+    <figure><img src="assets/parline/why-this-number.webp" width="540" height="1132" loading="lazy" alt="How it is calculated: expected demand, safety stock, minimum order rounding and the shelf-life cap."><figcaption>“Why this number?”</figcaption></figure>
+    <figure><img src="assets/parline/po-review.webp" width="540" height="1132" loading="lazy" alt="Purchase order review with lines, quantities and estimated cost."><figcaption>Order review before approval</figcaption></figure>
+    <figure><img src="assets/parline/reason-sheet.webp" width="540" height="1132" loading="lazy" alt="Changing a quantity asks for a reason from a short list."><figcaption>A change needs a reason</figcaption></figure>
+  </div>
+  <div class="group-label"><h3>Around the edges</h3><span>Sign-in, accuracy, language</span></div>
+  <div class="screens" tabindex="0" role="region" aria-label="Other screens, scroll sideways">
+    <figure><img src="assets/parline/login.webp" width="540" height="1132" loading="lazy" alt="Sign-in screen with demo roles for staff and manager."><figcaption>Sign in with demo roles</figcaption></figure>
+    <figure><img src="assets/parline/accuracy.webp" width="540" height="1132" loading="lazy" alt="Backtest accuracy explained in plain words."><figcaption>Accuracy, in plain words</figcaption></figure>
+    <figure><img src="assets/parline/overview-id.webp" width="540" height="1132" loading="lazy" alt="The manager overview in Bahasa Indonesia."><figcaption>The same overview in Bahasa Indonesia</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="soft"><div class="in two">
+  <div>
+    <p class="eyebrow">Why the range matters</p>
+    <h2>Daily forecasts did not add up to a safe order</h2>
+    <p>An order has to cover a whole delivery window, so ParLine needs the 90th percentile of seven days of demand. Adding up seven daily p90 forecasts looks reasonable but undershoots: in the backtest, those windows were covered only 65.9–79.8 % of the time.</p>
+    <p>Calibrating the window totals directly with split-conformal prediction brought coverage to 91.1 %. In a replay against the simulator's hidden demand, that policy also had the lowest total cost of stockouts and waste.</p>
+    <p class="legend">Rolling-origin backtest: 6 origins, 14-day horizon, stockout days left out of scoring (1,598 of 21,000 points).</p>
+  </div>
+  <div>
+    <h3>7-day window covered at p90</h3>
+    <div class="chart" role="img" aria-label="Coverage of the 7-day order window at p90, target 90 percent: seasonal naive 77.2, AutoETS 79.8, LightGBM raw 65.9, LightGBM with error buffer 67.4, LightGBM with conformal calibration 91.1.">
+      <div class="row"><span>Seasonal naive</span><span class="track" style="--t:90%"><i style="--w:77.2%"></i><span class="target"></span></span><output>77.2 %</output></div>
+      <div class="row"><span>AutoETS</span><span class="track" style="--t:90%"><i style="--w:79.8%"></i><span class="target"></span></span><output>79.8 %</output></div>
+      <div class="row"><span>LightGBM, raw</span><span class="track" style="--t:90%"><i style="--w:65.9%"></i><span class="target"></span></span><output>65.9 %</output></div>
+      <div class="row"><span>LightGBM + buffer</span><span class="track" style="--t:90%"><i style="--w:67.4%"></i><span class="target"></span></span><output>67.4 %</output></div>
+      <div class="row best"><span>LightGBM + conformal</span><span class="track" style="--t:90%"><i style="--w:91.1%"></i><span class="target"></span></span><output>91.1 %</output></div>
+    </div>
+    <p class="legend">Dashed line: the 90 % target.</p>
+    <h3 style="margin-top:36px">Total cost in the replay, million IDR</h3>
+    <div class="chart" role="img" aria-label="Total cost of stockouts and waste in million rupiah: seasonal naive 279.0, AutoETS 217.1, LightGBM raw 240.7, LightGBM with buffer 230.1, LightGBM with conformal calibration 192.1.">
+      <div class="row"><span>Seasonal naive</span><span class="track"><i style="--w:100%"></i></span><output>279.0</output></div>
+      <div class="row"><span>AutoETS</span><span class="track"><i style="--w:77.8%"></i></span><output>217.1</output></div>
+      <div class="row"><span>LightGBM, raw</span><span class="track"><i style="--w:86.3%"></i></span><output>240.7</output></div>
+      <div class="row"><span>LightGBM + buffer</span><span class="track"><i style="--w:82.5%"></i></span><output>230.1</output></div>
+      <div class="row best"><span>LightGBM + conformal</span><span class="track"><i style="--w:68.9%"></i></span><output>192.1</output></div>
+    </div>
+    <p class="legend">Stockout and waste cost over 84 test days at service level 0.90. Holding cost is out of scope.</p>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <p class="eyebrow">Design system</p>
+  <h2>Retail patterns, readable in two languages</h2>
+  <div class="cards">
+    <div><h3>References, not copies</h3><p>Shopify Polaris for retail patterns such as resource lists, toned badges and banners. Untitled UI for component anatomy and a 4 px spacing scale. No assets from either were copied.</p></div>
+    <div><h3>Status is never colour alone</h3><p>Every status has a colour, an icon and a word. 39 colour pairs are recomputed from the Flutter theme in a unit test, including each sampled point of the brand gradient under white text (lowest 4.53:1).</p></div>
+    <div><h3>Bilingual from the start</h3><p>The app and the dashboard switch live between English and Bahasa Indonesia. Widget tests run the main flows at 1.3× text so no button or badge is cut off.</p></div>
+  </div>
+  <figure class="gap shot"><img src="assets/parline/dashboard-overview.webp" width="1200" height="750" loading="lazy" alt="Streamlit dashboard overview: money at risk today, KPI tiles with sparklines, using the same orange tokens and font as the app."><figcaption><b>Analytics dashboard.</b> Streamlit with the same tokens and font as the app. Its hero shows the same money-at-risk total that the manager sees on the phone.</figcaption></figure>
+</div></section>
+
+<section class="soft"><div class="in">
+  <p class="eyebrow">Under the hood</p>
+  <h2>One contract, two backends</h2>
+  <p>The API contract and OpenAPI file define the service. A mock backend in the app replays fixtures exported from the real API and applies the same rules, so the whole app runs as a demo without a server.</p>
+  <dl class="stack">
+    <div><dt>Flutter app</dt><dd>Riverpod, Drift (SQLite), Dio, fl_chart. Offline outbox with idempotent batch sync, backoff from 2 seconds to 5 minutes, cache-first reads and stale-data banners.</dd></div>
+    <div><dt>API</dt><dd>FastAPI with role scoping, JWT and bilingual error messages, over DuckDB.</dd></div>
+    <div><dt>Data and forecasting</dt><dd>Deterministic simulator with paydays, holidays and Ramadan, shelf life, stockouts and the hidden demand behind them. Eight DuckDB analytics queries. Rolling-origin backtest, conformal calibration and a cost replay with an ablation.</dd></div>
+    <div><dt>Quality</dt><dd>Two GitHub Actions workflows: ruff, an OpenAPI drift check and 134 pytest tests; Dart format, analyze and 105 Flutter tests.</dd></div>
+  </dl>
+  <figure class="gap shot"><img src="assets/parline/dashboard-accuracy.webp" width="1200" height="1067" loading="lazy" alt="Forecast accuracy tab: p90 coverage by model and by forecast day, and coverage of the 7-day order window."><figcaption><b>Accuracy tab.</b> Coverage by model and by forecast day, next to the 7-day window that orders need.</figcaption></figure>
+</div></section>
+
+<section class="end"><div class="in two">
+  <div>
+    <h2>What is still open</h2>
+    <ul class="plain">
+      <li><b>No one has used it yet.</b> The test plan has 5–8 participants with retail or café experience, four tasks and the SUS questionnaire. Results stay marked “to be measured” until sessions take place.</li>
+      <li><b>The personas are assumptions.</b> The first sessions should show whether counting offline and questioning a number are the real pain points.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Known limits</h2>
+    <ul class="plain">
+      <li><b>Simulated data only.</b> The numbers show the method works on a plausible generator, not on a real chain.</li>
+      <li><b>The cost replay is partial.</b> It leaves out holding cost and leftover stock, and uses hidden demand that a real business cannot observe.</li>
+      <li><b>Demo authentication.</b> Six fixed accounts, no refresh tokens or password reset.</li>
+    </ul>
+  </div>
+  <div class="cta" style="grid-column:1/-1">
+    <a class="btn btn-w" href="https://github.com/dkiplikurniawan/parline" rel="noopener">Source and README on GitHub ↗</a>
+    <a class="btn btn-o" href="kd-flore.html">Next: K&amp;D FLORÉ →</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="in"><span>Dul Kipli Kurniawan, Medan, Indonesia · dkiplikurniawan@gmail.com</span><span><a href="./">Portfolio</a> &nbsp; <a href="https://www.linkedin.com/in/dul-kipli-kurniawan-b82345376">LinkedIn</a> &nbsp; <a href="https://github.com/dkiplikurniawan">GitHub</a></span></div></footer>
+<script>
+// The flow recording loops on its own, except for people who asked for less motion: they get a paused video with controls.
+{const v=document.getElementById('flow-video');if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}}
+</script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-page="kd-flore-case">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K&amp;D FLORÉ case study — Dul Kipli Kurniawan</title>
+<meta name="description" content="K&amp;D FLORÉ: a live bouquet-shop website for Darussalam, Banda Aceh, where every order ends as a ready-written WhatsApp message. Brand, UX and front-end by Dul Kipli Kurniawan.">
+<link rel="canonical" href="https://dkiplikurniawan.github.io/kd-flore.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="K&amp;D FLORÉ: a bouquet shop where the order is a WhatsApp message">
+<meta property="og:description" content="No account, no cart, no payment on the site. Four questions, then WhatsApp opens with the whole order written out.">
+<meta property="og:url" content="https://dkiplikurniawan.github.io/kd-flore.html">
+<meta property="og:image" content="https://dkiplikurniawan.github.io/assets/kd-flore/home-1440.webp">
+<meta name="theme-color" content="#26080F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/kd-flore/fonts/bodoni-kd.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bodoni Moda KD";src:url("assets/kd-flore/fonts/bodoni-kd.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Hanken Grotesk KD";src:url("assets/kd-flore/fonts/hanken-grotesk.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bordeaux:#5C1628;--tua:#420F1C;--malam:#26080F;--kelopak:#FBF4F3;--kelopak2:#F1E1E0;--garis:#E0C9C8;--pipi:#EBBFC0;--mawar:#A63A50;--tinta:#2B0C14;--redup:#76505A;--tangkai:#4C5E3B;--focus:#2563EB;
+--judul:"Bodoni Moda KD","Bodoni 72",Didot,"Times New Roman",serif;--teks:"Hanken Grotesk KD",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--kelopak);color:var(--tinta);font:17px/1.62 var(--teks);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--judul);font-weight:500;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);max-width:15ch}h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}h3{font-size:1.4rem;line-height:1.2}
+p{margin:0;max-width:66ch;color:#4F2D36}p+p{margin-top:.85em}h2+p{margin-top:16px}
+a{color:inherit;text-underline-offset:3px}
+:where(a,[tabindex]):focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%;height:auto}
+.in{width:min(1140px,100% - 2*max(5vw,16px));margin-inline:auto}
+section{padding-block:clamp(48px,7vw,96px)}
+.white{background:#fff}
+.eyebrow{font:600 13px/1.4 var(--teks);letter-spacing:.14em;text-transform:uppercase;color:var(--mawar);margin-bottom:14px}
+figure{margin:0}
+figcaption{font-size:15px;line-height:1.5;color:var(--redup);margin-top:12px;max-width:62ch}
+figcaption b{color:var(--tinta)}
+.gap{margin-top:clamp(28px,4vw,48px)}
+.two{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.skip{position:absolute;left:16px;top:-60px;background:#fff;color:var(--tinta);padding:10px 16px;border-radius:8px;z-index:9}.skip:focus{top:12px}
+.bar{background:var(--tua);color:#fff;font-size:15px}
+.bar .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding-block:14px}
+.bar a{padding-block:6px;text-decoration:none;font-weight:500}.bar a:hover{text-decoration:underline}
+.hero{background:radial-gradient(120% 90% at 85% 10%,#4A1222 0%,var(--malam) 60%);color:#fff;padding-block:clamp(40px,6vw,76px) 0}
+.hero .logo{width:min(260px,60vw);opacity:.95;margin-bottom:clamp(28px,4vw,44px)}
+.hero p{color:#F1DADF;font-size:clamp(1.05rem,1.6vw,1.22rem);margin-top:20px;max-width:58ch}
+.hero h1 em{font-style:normal;color:var(--pipi)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin:32px 0 0;font-size:15px;line-height:1.45}
+@media(min-width:820px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.facts dt{color:var(--pipi)}.facts dd{margin:2px 0 0;color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;padding-bottom:clamp(36px,5vw,56px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none}
+.btn-w{background:var(--kelopak);color:var(--bordeaux)}.btn-w:hover{background:#fff}
+.btn-o{border:1.5px solid rgba(255,255,255,.55);color:#fff}.btn-o:hover{background:rgba(255,255,255,.08)}
+.cut{background:linear-gradient(var(--malam) 46%,var(--kelopak) 46%)}
+.browser{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(38,8,15,.18),0 34px 90px rgba(38,8,15,.35)}
+.browser .top{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#F3E8E8;font-size:13px;color:var(--redup)}
+.browser .top i{width:11px;height:11px;border-radius:50%;background:#DCC4C6}
+.browser .top span{margin-left:12px;padding:3px 14px;border-radius:999px;background:#fff;color:var(--tinta)}
+.nums{display:grid;gap:0;grid-template-columns:repeat(2,minmax(0,1fr));margin:28px 0 0;border-top:1px solid var(--garis)}
+@media(min-width:900px){.nums{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.nums div{padding:22px 18px 22px 0;border-bottom:1px solid var(--garis)}
+.nums dt{font:500 clamp(2.2rem,4vw,3rem)/1 var(--judul);color:var(--bordeaux)}
+.nums dd{margin:10px 0 0;font-size:15px;line-height:1.45;color:#4F2D36}
+.plain{margin:14px 0 0;padding:0;list-style:none}.plain li{padding:13px 0;border-top:1px solid var(--garis);color:#4F2D36}.plain li b{color:var(--tinta)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.55}
+th,td{text-align:left;vertical-align:top;padding:14px 22px 14px 0;border-top:1px solid var(--garis);color:#4F2D36}
+thead th{border-top:0;font-weight:600;color:var(--redup);font-size:15px}tbody th{color:var(--tinta);font-weight:600;width:31%}tbody td:nth-child(2){width:24%}
+@media(max-width:700px){thead{display:none}tr{display:block;border-top:1px solid var(--garis);padding:14px 0}th,td{display:block;border:0;padding:0}tbody th,tbody td:nth-child(2){width:auto}td:nth-of-type(1)::before{content:"Instead of: ";font-weight:600;color:var(--tinta)}td:nth-of-type(2)::before{content:"Why: ";font-weight:600;color:var(--tinta)}td{margin-top:6px}}
+.chat{background:#E9DED3;border-radius:22px;padding:clamp(16px,3vw,26px);max-width:520px}
+.chat .head{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--tinta);margin-bottom:16px}
+.chat .head span{width:34px;height:34px;border-radius:50%;background:var(--bordeaux) url("assets/kd-flore/mark-krem.svg") center/72% no-repeat}
+.bubble{position:relative;margin-left:auto;max-width:94%;background:#DCF7C5;border-radius:14px 4px 14px 14px;padding:12px 14px 8px;font:15px/1.5 var(--teks);color:#1E2A1A;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bubble small{display:block;text-align:right;font-size:12px;color:#5E6E58;margin-top:4px}
+.bubble a{color:#0B6E99;word-break:break-all}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);margin-top:32px}
+@media(min-width:880px){.phones{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.phone{border-radius:34px;padding:7px;background:linear-gradient(180deg,#3d2a2f,#1c1013);box-shadow:0 26px 50px rgba(38,8,15,.24)}
+.phone img{border-radius:28px;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.phones figcaption{text-align:center;margin-inline:auto}
+.shot img{border-radius:12px;border:1px solid var(--garis)}
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+@media(min-width:700px){.swatches{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.swatches div{border-radius:16px;padding:58px 12px 12px;font-size:13px;line-height:1.35;border:1px solid rgba(0,0,0,.06)}
+.swatches b{display:block;font-size:14px}
+.type{margin-top:28px;display:grid;gap:18px}
+.type .big{font:500 clamp(2.6rem,6vw,4.4rem)/1 var(--judul);color:var(--bordeaux)}
+.type .sm{font:400 17px/1.6 var(--teks);color:#4F2D36}
+.steps{counter-reset:s;list-style:none;margin:20px 0 0;padding:0}
+.steps li{counter-increment:s;position:relative;padding:12px 0 12px 48px;border-top:1px solid var(--garis);color:#4F2D36}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:var(--bordeaux);color:#fff;font:500 17px var(--judul);display:grid;place-items:center}
+.end{background:var(--malam);color:#fff}.end h2{color:#fff}.end p,.end .plain li{color:#EAD3D8}.end .plain li{border-color:rgba(255,255,255,.16)}.end .plain li b{color:#fff}
+.end .cta{padding-bottom:0}
+footer{padding-block:34px 48px;font-size:16px}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}footer a{font-weight:600}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in"><a href="./#kdflore">← Dul Kipli Kurniawan, portfolio</a><a href="projects/sprout-robot/">Next: SPROUT, coming soon →</a></div></header>
+<main id="main">
+<div class="hero"><div class="in">
+  <img class="logo" src="assets/kd-flore/logo-krem.svg" width="1102" height="200" alt="K&amp;D Floré">
+  <h1>A bouquet shop where the order is a <em>WhatsApp message</em></h1>
+  <p>K&amp;D FLORÉ is a small bouquet shop in Darussalam, Banda Aceh, near the Syiah Kuala University campus. The website has one job: help a buyer put together a complete order, then open WhatsApp with that order already written out.</p>
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Brand identity, UX and front-end, solo</dd></div>
+    <div><dt>When</dt><dd>December 2026</dd></div>
+    <div><dt>Built with</dt><dd>HTML, CSS and JavaScript modules, no libraries · Blender for the 3D scenes</dd></div>
+    <div><dt>Status</dt><dd>Live. Prices, stock and reviews are still sample content.</dd></div>
+  </dl>
+  <div class="cta">
+    <a class="btn btn-w" href="https://kdflore.github.io/" rel="noopener">Visit the live site ↗</a>
+    <a class="btn btn-o" href="https://github.com/kdflore/kdflore.github.io" rel="noopener">Source on GitHub ↗</a>
+  </div>
+</div></div>
+<div class="cut"><figure class="in">
+  <div class="browser">
+    <div class="top" aria-hidden="true"><i></i><i></i><i></i><span>kdflore.github.io</span></div>
+    <img src="assets/kd-flore/home-1440.webp" srcset="assets/kd-flore/home-800.webp 800w, assets/kd-flore/home-1440.webp 1440w" sizes="(min-width: 1180px) 1140px, 92vw" width="1440" height="900" alt="K&amp;D Floré home page on deep bordeaux: the headline Buket segar, dirangkai hari ini di Darussalam, two buttons, and a 3D bouquet of burgundy roses standing on a wooden pedestal with falling petals.">
+  </div>
+  <figcaption>The home page. The bouquet, the pedestal and the petals are 3D scenes made in Blender for this site.</figcaption>
+</figure></div>
+
+<section><div class="in two">
+  <div>
+    <p class="eyebrow">The problem</p>
+    <h2>Orders already happen in WhatsApp, just not completely</h2>
+    <p>Buyers of a small florist write in WhatsApp anyway. A first message such as “buket 150 ribu ada, kak?” starts a string of questions: which flowers, which colour, for when, picked up or sent, under which name.</p>
+    <p>The shop also does not deliver. Most buyers collect the bouquet themselves or book a Gojek or Grab driver to fetch it.</p>
+  </div>
+  <div>
+    <h3>What the design assumes</h3>
+    <ul class="plain">
+      <li><b>Buyers think in moments and budgets.</b> Graduation, an anniversary, condolences, and how much they can spend.</li>
+      <li><b>The florist confirms before anyone pays.</b> Stock changes every day, so payment happens in the chat after a check.</li>
+      <li><b>Most buyers are on phones,</b> often students from the campus nearby.</li>
+      <li><b>Still assumptions.</b> The site has not yet taken real orders.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="white"><div class="in">
+  <p class="eyebrow">At a glance</p>
+  <h2>Small site, complete order</h2>
+  <dl class="nums">
+    <div><dt>4</dt><dd>questions in the order sheet: how to collect, day, time and name</dd></div>
+    <div><dt>0</dt><dd>accounts, carts or payments on the site</dd></div>
+    <div><dt>38</dt><dd>bouquets in the catalog, with sample prices and stock</dd></div>
+    <div><dt>2</dt><dd>languages. An order placed in English is sent in English</dd></div>
+    <div><dt>0</dt><dd>libraries or build steps: plain HTML, CSS and JavaScript</dd></div>
+  </dl>
+</div></section>
+
+<section><div class="in">
+  <p class="eyebrow">Design decisions</p>
+  <h2>Everything a buyer does not need was taken out</h2>
+  <div class="gap" role="region" aria-label="Design decisions table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">Decision</th><th scope="col">Instead of</th><th scope="col">Why</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">The order ends as a ready-written WhatsApp message</th><td>Cart, checkout and online payment</td><td>Buyers already order by chat, and the florist has to check stock before taking money. There is nothing to register and nothing to pay on the site.</td></tr>
+      <tr><th scope="row">One sheet with four questions</th><td>A multi-step checkout</td><td>Size, paper, add-ons and the card text are already set on the product page or in the custom builder. Only how, when and who are left.</td></tr>
+      <tr><th scope="row">Collect it, or send a Gojek or Grab driver</th><td>Shop delivery with fees and zones</td><td>The shop does not deliver. Large bouquets get a hint to book a car instead of a motorbike.</td></tr>
+      <tr><th scope="row">Pick-up times are calculated from opening hours, arranging time and a 15.00 same-day cut-off</th><td>A free time field</td><td>The sheet never offers a time the florist cannot make. Pre-order flowers such as tulips only show dates after their lead time.</td></tr>
+      <tr><th scope="row">A custom bouquet starts from a budget, with a live estimate of what it buys</th><td>Picking stems one by one</td><td>Buyers think in budgets. “About 11 mixed stems, medium size” is enough; the florist fills in the rest.</td></tr>
+      <tr><th scope="row">Catalog filters live in the page address</th><td>Filters kept only in memory</td><td>A filtered list, say white bouquets for condolences, can be shared in a chat as a link.</td></tr>
+      <tr><th scope="row">Indonesian and English, switchable on every page</th><td>Indonesian only</td><td>Visitors and international students can order too, and their WhatsApp message arrives in English.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<section class="white"><div class="in two" style="align-items:center">
+  <div>
+    <p class="eyebrow">The hand-over</p>
+    <h2>What arrives in the florist's WhatsApp</h2>
+    <p>After “Kirim pesanan lewat WhatsApp”, WhatsApp opens with this message written out. The buyer only presses send, and can attach a reference photo in the same chat.</p>
+    <ol class="steps">
+      <li>The florist checks stock and the time.</li>
+      <li>The florist sends the total and how to pay, for example QRIS.</li>
+      <li>The bouquet is arranged, and a photo goes back before pick-up.</li>
+      <li>The buyer collects it, or books GoSend or GrabExpress with the shop as the pick-up point.</li>
+    </ol>
+  </div>
+  <figure>
+    <div class="chat">
+      <p class="head"><span aria-hidden="true"></span>K&amp;D Floré</p>
+      <div class="bubble" lang="id">Halo K&amp;D Floré, saya mau pesan:
+
+<b>Rose Burgundy</b>
+Ukuran L, kertas sage
+Jumlah: 2
+Tambahan: cokelat isi 8
+Tulisan kartu: "Selamat wisuda, Kak!"
+Harga: Rp870.000
+
+Cara ambil: dijemput Gojek/Grab, saya yang pesan kurirnya
+Waktu: Minggu, 20 Desember, jam 15.00
+Nama: Nisa
+
+<a href="https://kdflore.github.io/produk.html?id=rose-burgundy" rel="noopener">https://kdflore.github.io/produk.html?id=rose-burgundy</a><small>14.02</small></div>
+    </div>
+    <figcaption>An example order in Indonesian: bouquet, size and paper, quantity, add-on, card text, price, how it will be collected, when, the buyer's name and a link back to the product.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="in">
+  <p class="eyebrow">On a phone</p>
+  <h2>Designed for the phone first</h2>
+  <p>On a phone, the order sheet slides up from the bottom of the screen and the price on the main button changes as the buyer picks a size or an add-on.</p>
+  <div class="phones">
+    <figure><div class="phone"><img src="assets/kd-flore/phone-home.webp" width="600" height="1298" loading="lazy" alt="Phone home page with the 3D bouquet, the headline and a See catalog button."></div><figcaption>Home</figcaption></figure>
+    <figure><div class="phone"><img src="assets/kd-flore/phone-produk.webp" width="600" height="1298" loading="lazy" alt="Product page for Rose Burgundy with a photo, the price of Rp280.000 and an Order now button showing the price."></div><figcaption>Product, price on the button</figcaption></figure>
+    <figure><div class="phone"><img src="assets/kd-flore/phone-sheet.webp" width="600" height="1298" loading="lazy" alt="Order sheet: the bouquet summary, collect yourself or picked up by Gojek or Grab, and day buttons for today, tomorrow and Monday."></div><figcaption>The four-question sheet</figcaption></figure>
+    <figure><div class="phone"><img src="assets/kd-flore/phone-rancang.webp" width="600" height="1298" loading="lazy" alt="Custom bouquet page with a budget slider at Rp200.000, an estimate of about 11 mixed stems, and shape options."></div><figcaption>Custom bouquet by budget</figcaption></figure>
+  </div>
+  <p style="margin-top:20px;font-size:15px;color:var(--redup)">The product photo is from Unsplash and is used until the shop has photos of its own arrangements.</p>
+</div></section>
+
+<section class="white"><div class="in">
+  <p class="eyebrow">Brand</p>
+  <h2>Bordeaux, a Bodoni cut and real flowers</h2>
+  <div class="two gap">
+    <div>
+      <p>The identity has a flat and a stacked logo, a monogram mark for the browser tab and the profile picture, and cream and bordeaux versions of each. Headings use the same Bodoni Moda cut as the logo, so the site and the logo read as one hand.</p>
+      <div class="type" aria-hidden="true">
+        <span class="big">Buket segar</span>
+        <span class="sm">Hanken Grotesk for body text, prices and buttons.</span>
+      </div>
+    </div>
+    <div class="swatches" style="margin-top:0">
+      <div style="background:#5C1628;color:#fff"><b>Bordeaux</b>#5C1628</div>
+      <div style="background:#26080F;color:#fff"><b>Malam</b>#26080F</div>
+      <div style="background:#A63A50;color:#fff"><b>Mawar</b>#A63A50</div>
+      <div style="background:#EBBFC0"><b>Pipi</b>#EBBFC0</div>
+      <div style="background:#FBF4F3"><b>Kelopak</b>#FBF4F3</div>
+      <div style="background:#4C5E3B;color:#fff"><b>Tangkai</b>#4C5E3B</div>
+    </div>
+  </div>
+  <figure class="gap shot"><img src="assets/kd-flore/steps.webp" width="1440" height="900" loading="lazy" alt="Order in three steps: choose the bouquet, choose how to collect it, send it through WhatsApp, next to three 3D bouquets on a pedestal."><figcaption><b>Three steps.</b> One bouquet is followed from the moment it is chosen until it is ready: on a laptop the steps play by themselves, on a phone they follow the scroll.</figcaption></figure>
+</div></section>
+
+<section><div class="in two" style="align-items:center">
+  <figure class="shot"><img src="assets/kd-flore/flower-meaning.webp" width="1440" height="800" loading="lazy" alt="Every flower already has its sentence: a list of flower names next to a 3D red rose that turns slowly inside an arch."></figure>
+  <div>
+    <p class="eyebrow">3D without a library</p>
+    <h2>Made in Blender, shown in plain WebGL</h2>
+    <p>The hero bouquet, the pedestal and the petals are rendered from Python scripts in Blender, so a new variant is a script run rather than a new shoot.</p>
+    <p>In “Every flower already has its sentence”, six flowers turn in 3D. The viewer is a small WebGL script written for the site. Each model is 70 to 450 KB and loads only when the section is about to appear. Phones that are too weak, or that turn WebGL off, get a still image instead.</p>
+  </div>
+</div></section>
+
+<section class="end"><div class="in two">
+  <div>
+    <h2>Before it takes real orders</h2>
+    <ul class="plain">
+      <li><b>Real photos.</b> Some product photos are temporary placeholders and have to be replaced with the shop's own arrangements.</li>
+      <li><b>Real details.</b> The full address and map link, real prices and stock, and real reviews in place of the labelled samples.</li>
+      <li><b>Stock is updated by hand.</b> The site keeps no orders, so a sold-out bouquet is changed in one data file.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>How it will be judged</h2>
+    <ul class="plain">
+      <li><b>Complete first messages.</b> The share of orders that arrive with flowers, time, collection and name, without follow-up questions.</li>
+      <li><b>Time to a confirmed order,</b> from the first message to payment.</li>
+      <li><b>Where people stop.</b> Whether buyers open the sheet but do not send the message.</li>
+    </ul>
+  </div>
+  <div class="cta" style="grid-column:1/-1">
+    <a class="btn btn-w" href="https://kdflore.github.io/" rel="noopener">Visit kdflore.github.io ↗</a>
+    <a class="btn btn-o" href="projects/sprout-robot/">Next: SPROUT, coming soon →</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="in"><span>Dul Kipli Kurniawan, Medan, Indonesia · dkiplikurniawan@gmail.com</span><span><a href="./">Portfolio</a> &nbsp; <a href="https://www.linkedin.com/in/dul-kipli-kurniawan-b82345376">LinkedIn</a> &nbsp; <a href="https://github.com/dkiplikurniawan">GitHub</a></span></div></footer>
+</body>
+</html>

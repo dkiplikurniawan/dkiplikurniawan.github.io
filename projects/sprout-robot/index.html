@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPROUT, a modular walking robot (coming soon) — Dul Kipli Kurniawan</title>
+<meta name="description" content="SPROUT is a 3D-printable, four-legged robot with an Arduino Nano, micro servos and a snap-fit body, in design. Walk it through a forest, then take it apart in an interactive 3D inspector.">
+<link rel="canonical" href="https://dkiplikurniawan.github.io/projects/sprout-robot/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SPROUT: a modular walking robot, coming soon">
+<meta property="og:description" content="A 3D-printable robot in design. Scroll to watch it walk, then explode it part by part.">
+<meta property="og:url" content="https://dkiplikurniawan.github.io/projects/sprout-robot/">
+<meta property="og:image" content="https://dkiplikurniawan.github.io/projects/sprout-robot/assets/sprout/sprout-hero.webp">
+<meta name="theme-color" content="#0E1510">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="sprout.css">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" crossorigin>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#inspector">Skip to the assembly inspector</a>
+
+<header class="topbar">
+  <a class="back" href="../../#sprout">← Dul Kipli Kurniawan</a>
+  <span class="topbar-status"><span class="pulse" aria-hidden="true"></span>SPROUT · coming soon</span>
+  <nav aria-label="On this page"><a href="#walk">Walk</a><a href="#inspector">Inspect</a><a href="#overview">Parts &amp; specs</a></nav>
+</header>
+
+<main>
+  <!-- Experience 1: scroll-driven forest walk -->
+  <section id="walk" class="walk" aria-label="SPROUT walking along a mossy branch. Scroll to move it forward.">
+    <div class="walk-sticky">
+      <div class="walk-stage">
+        <canvas id="forest-canvas" class="stage-canvas" aria-hidden="true"></canvas>
+        <figure class="fallback">
+          <img src="assets/sprout/sprout-hero.webp" width="1285" height="768" alt="Concept render of SPROUT: a round sage-green robot with two faceted purple lenses for eyes, a two-leaf sprout on top and four short rounded legs, standing on moss in a forest.">
+          <figcaption>Concept render. This browser could not start the 3D view.</figcaption>
+        </figure>
+        <div class="intro">
+          <p class="chip"><span class="pulse" aria-hidden="true"></span>Coming soon · in design</p>
+          <h1>SPROUT</h1>
+          <p class="intro-sub">A modular, 3D-printable walking robot. Arduino Nano, micro servos, a snap-fit body and two amethyst eyes.</p>
+          <p class="scroll-cue" aria-hidden="true">Scroll to walk</p>
+        </div>
+        <div id="captions" class="captions" aria-live="off"></div>
+        <div class="progress" aria-hidden="true"><span></span></div>
+        <a class="skip-btn" href="#inspector">Skip to assembly inspector <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience 2: assembly inspector -->
+  <section id="inspector" class="inspector" aria-labelledby="inspector-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Assembly inspector</p>
+          <h2 id="inspector-title">Take SPROUT apart</h2>
+        </div>
+        <p>Drag to turn it all the way round. Slide to explode the shell, switch to X-ray to see the Arduino Nano, battery and servos inside, or follow the six build steps.</p>
+      </div>
+    </div>
+
+    <div id="viewer" class="viewer" data-backdrop="blueprint" data-mode="solid">
+      <div class="viewer-bg" aria-hidden="true"></div>
+      <canvas id="inspector-canvas" class="stage-canvas" tabindex="-1" aria-label="Interactive 3D model of SPROUT. Use the controls panel to explode, change view mode and follow the assembly steps."></canvas>
+      <div id="labels" class="labels"></div>
+      <p id="zoom-hint" class="zoom-hint" role="status">Hold <kbd>Ctrl</kbd> or <kbd>⌘</kbd> while scrolling to zoom, or press <b>Enable zoom</b>.</p>
+      <p class="touch-hint" aria-hidden="true">Drag sideways to turn. Press <b>Enable zoom</b> for pinch and full control.</p>
+      <p class="model-note">Procedural stand-in model · the Blender model will replace it</p>
+      <p class="viewer-fallback">The interactive model needs WebGL, which this browser has turned off. The parts and the build steps are listed below.</p>
+
+      <aside id="panel" class="panel" aria-label="Inspector controls">
+        <div class="panel-head">
+          <h3>Controls</h3>
+          <button id="panel-toggle" class="panel-toggle" type="button" aria-expanded="false" aria-controls="panel-body">More controls</button>
+        </div>
+        <div class="control">
+          <div class="control-row"><label for="explode">Explode</label><output id="explode-out" for="explode">0%</output></div>
+          <input id="explode" type="range" min="0" max="100" step="1" value="0" aria-valuetext="0 percent exploded">
+          <div class="seg seg-3" role="group" aria-label="Explode presets">
+            <button type="button" data-explode-preset="0">Assembled</button>
+            <button type="button" data-explode-preset="0.5">Half</button>
+            <button type="button" data-explode-preset="1">Exploded</button>
+          </div>
+        </div>
+        <div id="panel-body" class="panel-body">
+          <div class="control">
+            <p class="control-label" id="mode-label">View</p>
+            <div class="seg seg-3" role="group" aria-labelledby="mode-label">
+              <button type="button" data-mode="solid" aria-pressed="true">Solid</button>
+              <button type="button" data-mode="xray" aria-pressed="false">X-Ray</button>
+              <button type="button" data-mode="wire" aria-pressed="false">Wireframe</button>
+            </div>
+          </div>
+          <div class="control two-col">
+            <div>
+              <p class="control-label">Labels</p>
+              <button id="labels-toggle" class="switch" type="button" aria-pressed="true"><span class="switch-track" aria-hidden="true"><span></span></span><span class="switch-text">Part labels</span></button>
+            </div>
+            <div>
+              <p class="control-label" id="backdrop-label">Backdrop</p>
+              <div class="seg seg-2" role="group" aria-labelledby="backdrop-label">
+                <button type="button" data-backdrop="blueprint" aria-pressed="true">Blueprint</button>
+                <button type="button" data-backdrop="forest" aria-pressed="false">Forest</button>
+              </div>
+            </div>
+          </div>
+          <div class="control">
+            <p class="control-label">Camera</p>
+            <div class="cam-row">
+              <button type="button" class="icon-btn" data-orbit="-1" aria-label="Turn left 30 degrees">↺</button>
+              <button type="button" class="icon-btn" data-orbit="1" aria-label="Turn right 30 degrees">↻</button>
+              <button type="button" id="reset-camera">Reset</button>
+              <button type="button" id="pan-toggle" aria-pressed="false">Pan</button>
+              <button type="button" id="zoom-toggle" aria-pressed="false">Enable zoom</button>
+            </div>
+          </div>
+          <div class="control guide">
+            <p class="control-label">Assembly guide</p>
+            <ol id="steps" class="steps"></ol>
+            <p id="step-note" class="step-note" aria-live="polite"></p>
+            <div class="guide-nav">
+              <button type="button" id="step-prev" disabled>Previous</button>
+              <button type="button" id="step-next" class="primary">Start the guide</button>
+            </div>
+            <button type="button" id="step-clear" class="text-btn" hidden>Show all parts</button>
+          </div>
+          <details class="control parts">
+            <summary>Labelled parts</summary>
+            <ul id="parts-list" class="parts-list"></ul>
+          </details>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section id="overview" class="overview" aria-labelledby="overview-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Overview</p>
+          <h2 id="overview-title">What SPROUT is made of</h2>
+        </div>
+        <p>SPROUT is still a design. Nothing here has been printed or wired yet, so every physical number below is a placeholder until it can be measured.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <p class="card-code">SP-02 · SP-06 · SP-07</p>
+          <h3>Modular snap-fit architecture</h3>
+          <p>Three shells, an upper dome, a mid-section chassis and a lower base, are designed to click together around one central axis pin. Joint ports lock the sides, so the body opens without tools when a part needs to change.</p>
+        </article>
+        <article class="card">
+          <p class="card-code">SP-06a · SP-06b · SP-07s</p>
+          <h3>Core electronics</h3>
+          <ul class="dot-list">
+            <li><b>Arduino Nano</b> on standoffs in the chassis</li>
+            <li><b><span data-leg-count>4</span> micro servos</b>, one per leg, seated in the lower base</li>
+            <li><b>Battery holder</b> beside the board</li>
+            <li><b>Wiring harness</b> routed down through the chassis floor</li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="card-code">Printable components</p>
+          <h3>Parts to print</h3>
+          <ul class="print-list">
+            <li><span>Upper dome</span><span>1</span></li>
+            <li><span>Mid-section chassis</span><span>1</span></li>
+            <li><span>Lower base</span><span>1</span></li>
+            <li><span>Amethyst lenses and retaining clips</span><span>2 + 2</span></li>
+            <li><span>Joint ports</span><span>2</span></li>
+            <li><span>Central axis pin</span><span>1</span></li>
+            <li><span>Leaf sprout with keyed mount</span><span>1</span></li>
+            <li><span>Leg pods, snap joints and links</span><span>×<span data-leg-count>4</span></span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="spec-block">
+        <div>
+          <p class="eyebrow">Specifications</p>
+          <h3>Placeholders until the first print</h3>
+          <p class="muted">These values live in one config object (<code>js/config.js</code>) and update the page once they are measured.</p>
+        </div>
+        <dl id="specs" class="specs"></dl>
+      </div>
+
+      <div class="gallery-block" data-gallery-block>
+        <p class="eyebrow">Reference</p>
+        <div id="gallery" class="gallery"></div>
+      </div>
+
+      <div class="status">
+        <div>
+          <p class="eyebrow">Status</p>
+          <h3>Coming soon, honestly</h3>
+        </div>
+        <ol class="road">
+          <li class="done"><b>Concept and part layout</b><span>Done: the parts, the explode order and the build sequence on this page</span></li>
+          <li><b>Blender model</b><span>Next: replaces the procedural stand-in, same part names</span></li>
+          <li><b>First print and fit test</b><span>Planned: check that the snap fits hold</span></li>
+          <li><b>Servos and gait</b><span>Planned: Arduino code for the diagonal walk</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>Dul Kipli Kurniawan · Medan, Indonesia</span>
+    <span><a href="../../#sprout">Portfolio</a> <a href="../../parline.html">ParLine</a> <a href="../../kd-flore.html">K&amp;D FLORÉ</a> <a href="https://github.com/dkiplikurniawan">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

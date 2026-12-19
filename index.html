@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#FBF9F5"/>
+  <title>Dul Kipli Kurniawan — Product Designer</title>
+  <meta name="description" content="Portfolio of Dul Kipli Kurniawan, a product designer who also builds. Case studies: ParLine, an offline-first Flutter app with calibrated restock orders; K&amp;D FLORÉ, a live bouquet shop that takes orders through WhatsApp; CALMQUEST, a cozy 2D game; and DEAFSAPP, an Indonesian Sign Language (BISINDO) app. Also VOLDO, an 80+ screen volunteer app in Figma, and its web concept for organizers."/>
+  <link rel="canonical" href="https://dkiplikurniawan.github.io/"/>
+  <meta name="robots" content="index, follow"/>
+  <meta name="author" content="Dul Kipli Kurniawan"/>
+  <meta property="og:type" content="profile"/>
+  <meta property="og:title" content="Dul Kipli Kurniawan — Product Designer"/>
+  <meta property="og:description" content="Product design that ships: ParLine (offline-first Flutter app), K&amp;D FLORÉ (live bouquet shop), CALMQUEST, DEAFSAPP (LIDM 2023 national finalist) and SPROUT, a robot coming soon."/>
+  <meta property="og:url" content="https://dkiplikurniawan.github.io/"/>
+  <meta property="og:image" content="https://dkiplikurniawan.github.io/assets/og-image.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
+
+  <!-- Motion bootstrap. Nothing is hidden by CSS alone: GSAP sets start states when it runs.
+       The intro curtain only exists while JS runs, and is removed after 2.5 s if motion never starts. -->
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (sessionStorage.getItem('dk-intro-seen')) document.documentElement.classList.add('intro-seen'); } catch (e) {}
+    setTimeout(function () { if (!window.__motionReady) document.documentElement.classList.add('no-motion'); }, 2500);
+  </script>
+
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600&family=Outfit:wght@300;400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+
+  <link rel="stylesheet" href="assets/tailwind.css"/>
+  <!-- Scroll engine: GSAP (ScrollTrigger, SplitText) + Lenis smooth scrolling. Pinned versions. -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.21/dist/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="bg-surface font-body text-charcoal antialiased min-h-screen flex flex-col overflow-x-hidden">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Intro (once per browser session, skipped with reduced motion) -->
+<div class="curtain">
+  <div class="intro-stage">
+    <svg class="intro-lens" viewBox="0 0 64 64" aria-hidden="true"><circle class="lens-ring" cx="32" cy="32" r="26" pathLength="1"/><circle class="lens-dot" cx="40" cy="24" r="4.5"/></svg>
+    <svg class="intro-name" viewBox="0 0 1000 400" aria-hidden="true">
+      <text class="intro-word" x="500" y="182" text-anchor="middle">DUL KIPLI</text>
+      <text class="intro-word" x="500" y="384" text-anchor="middle">KURNIAWAN</text>
+    </svg>
+    <p class="intro-tag" aria-hidden="true"><span>Product Designer</span></p>
+  </div>
+  <button class="intro-skip" type="button">Skip intro <span aria-hidden="true">→</span></button>
+</div>
+
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+<!-- ============================ HEADER ============================ -->
+<header id="navbar" class="site-header">
+  <div class="max-w-container mx-auto px-5 sm:px-10 h-20 flex items-center justify-between gap-4">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">DK</span>
+      <span class="flex flex-col leading-tight">
+        <span class="text-[14px] font-semibold text-neutral-900">Dul Kipli Kurniawan</span>
+        <span class="text-[11px] text-neutral-500 font-medium">Product Designer</span>
+      </span>
+    </a>
+    <nav aria-label="Primary" class="hidden lg:block">
+      <ul class="nav-list">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#parline">ParLine</a></li>
+        <li><a href="#kdflore">K&amp;D FLORÉ</a></li>
+        <li><a href="#deafsapp">DEAFSAPP</a></li>
+        <li><a href="#calmquest">CALMQUEST</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a class="btn btn-dark hidden sm:inline-flex" href="#contact">Let's talk <span class="btn-arrow" aria-hidden="true">↗</span></a>
+      <button id="menu-toggle" type="button" class="menu-toggle lg:hidden" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="sr-only">Menu</span>
+        <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-menu" aria-label="Primary mobile" class="mobile-menu lg:hidden" hidden>
+    <ul class="max-w-container mx-auto px-5 py-4 grid gap-1">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#parline">ParLine</a></li>
+      <li><a href="#kdflore">K&amp;D FLORÉ</a></li>
+      <li><a href="#deafsapp">DEAFSAPP</a></li>
+      <li><a href="#calmquest">CALMQUEST</a></li>
+      <li><a href="#voldo">VOLDO</a></li>
+      <li><a href="#sprout">SPROUT (coming soon)</a></li>
+      <li><a href="#work">All work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="assets/CV_DUL%20KIPLI%20KURNIAWAN.pdf">Download CV (PDF)</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="w-full flex-1">
+
+  <!-- ============================ HERO ============================ -->
+  <section id="top" class="hero" aria-labelledby="hero-title">
+    <div class="max-w-container mx-auto px-5 sm:px-10 w-full">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-7 hero-copy-col order-2 lg:order-1">
+          <ul class="hero-badges" aria-label="Highlights" data-hero="badges">
+            <li><span class="dot" aria-hidden="true"></span><strong>3.70</strong> GPA, cum laude · UMSU</li>
+            <li><span class="dot dot-amber" aria-hidden="true"></span><strong>LIDM 2023</strong> National Finalist</li>
+            <li><span class="dot dot-em" aria-hidden="true"></span><strong>IBM</strong> AI Engineering &amp; Data Science</li>
+          </ul>
+          <p class="eyebrow" data-hero="eyebrow">Product design, mobile apps &amp; assistive technology</p>
+          <h1 id="hero-title" class="sr-only">Dul Kipli Kurniawan — Product Designer</h1>
+          <p class="hero-hello" aria-hidden="true" data-hero="hello">Hello.</p>
+          <p class="hero-intro" data-hero="intro">I'm Dul Kipli Kurniawan, Product Designer</p>
+          <p class="hero-desc" data-hero="desc">I design apps and web products from user flows to finished screens, and I build them too. Recent work: ParLine, an offline-first Flutter app whose restock orders show their range and reasons, and K&amp;D FLORÉ, a live bouquet shop that turns every order into a WhatsApp message.</p>
+          <div class="hero-ctas" data-hero="ctas">
+            <a class="btn btn-dark btn-lg" data-magnetic href="#projects">See my work <span class="btn-arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-light btn-lg" data-magnetic href="assets/CV_DUL%20KIPLI%20KURNIAWAN.pdf">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+              Download CV (PDF)
+            </a>
+            <a class="btn-link" href="#about">Background <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex justify-center lg:justify-end order-1 lg:order-2">
+          <figure class="portrait" data-hero="portrait">
+            <div class="portrait-media">
+              <img src="assets/profile-800.webp" srcset="assets/profile-480.webp 480w, assets/profile-800.webp 800w" sizes="(min-width: 1024px) 430px, (min-width: 640px) 380px, 86vw" width="800" height="1192" fetchpriority="high" alt="Portrait of Dul Kipli Kurniawan wearing glasses, a dark suit and tie, in front of a grey background."/>
+            </div>
+            <figcaption class="portrait-tag">
+              <span>
+                <span class="portrait-name"><span class="dot dot-em" aria-hidden="true"></span>Dul Kipli Kurniawan, S.Kom</span>
+                <span class="portrait-role">Product Designer</span>
+              </span>
+              <span class="portrait-chip">S.Kom · UMSU</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#about" data-hero="cue"><span class="scroll-cue-line" aria-hidden="true"></span>Scroll to explore</a>
+    </div>
+  </section>
+
+
+  <!-- ============================ PROJECT INDEX ============================ -->
+  <section id="projects" class="pi" aria-labelledby="pi-title">
+    <div class="max-w-container mx-auto px-5 sm:px-10">
+      <div class="pi-head">
+        <div>
+          <p class="eyebrow">Project index</p>
+          <h2 id="pi-title" class="section-title" data-split-lines>Six projects, from live to coming soon</h2>
+        </div>
+        <p class="section-aside" data-fade>Each card says what the project is today: live, a working demo, completed, a design, or still coming.</p>
+      </div>
+      <ul class="pi-grid" data-stagger>
+        <li class="pi-card pi-a" data-fade>
+          <div class="pi-media pi-media-parline"><img src="assets/parline/hero-900.webp" width="900" height="467" loading="lazy" decoding="async" alt="Four ParLine phone screens: staff home, the offline conflict sheet, a recommended order with its likely range, and the manager overview."></div>
+          <div class="pi-body">
+            <p class="pi-status"><span class="dot dot-em" aria-hidden="true"></span>Working demo · simulated data</p>
+            <h3><a class="pi-main" href="parline.html">ParLine</a></h3>
+            <p>Offline-first stock counts for a café and bakery chain, and restock orders that show their range and their reasons.</p>
+            <ul class="pi-nums"><li><b>91.1%</b> order windows covered</li><li><b>239</b> tests in CI</li><li><b>15</b> screens</li></ul>
+            <p class="pi-stack">Product design · Flutter · FastAPI · LightGBM</p>
+          </div>
+        </li>
+        <li class="pi-card pi-b pi-kd" data-fade>
+          <div class="pi-media"><img src="assets/kd-flore/home-800.webp" width="800" height="500" loading="lazy" decoding="async" alt="K&amp;D Floré home page: a 3D bouquet of burgundy roses on a wooden pedestal beside the headline Buket segar, dirangkai hari ini di Darussalam."></div>
+          <div class="pi-body">
+            <p class="pi-status"><span class="dot dot-live" aria-hidden="true"></span>Live at kdflore.github.io</p>
+            <h3><a class="pi-main" href="kd-flore.html">K&amp;D FLORÉ</a></h3>
+            <p>A bouquet shop where the checkout is four questions and a ready-written WhatsApp message.</p>
+            <ul class="pi-nums"><li><b>4</b> questions to order</li><li><b>0</b> libraries</li><li><b>2</b> languages</li></ul>
+            <p class="pi-stack">Brand · UX · HTML, CSS, JS · Blender</p>
+          </div>
+        </li>
+        <li class="pi-card pi-b pi-dark pi-sprout" data-fade>
+          <div class="pi-media"><img src="projects/sprout-robot/assets/sprout/sprout-hero.webp" width="1285" height="768" loading="lazy" decoding="async" alt="Concept render of SPROUT, a round sage-green robot with purple faceted eyes and a leaf sprout, standing on moss."></div>
+          <div class="pi-body">
+            <p class="pi-status"><span class="dot dot-soon" aria-hidden="true"></span>Coming soon · in design</p>
+            <h3><a class="pi-main" href="projects/sprout-robot/">SPROUT</a></h3>
+            <p>A modular, 3D-printable walking robot. Walk it through a forest and take it apart in an interactive 3D inspector.</p>
+            <p class="pi-stack">Three.js · Arduino Nano · micro servos</p>
+          </div>
+        </li>
+        <li class="pi-card pi-a" data-fade>
+          <div class="pi-media"><img src="assets/calmquest/spirit-village.webp" width="720" height="576" loading="lazy" decoding="async" alt="CALMQUEST: the Spirit Village area of the cozy 2D game."></div>
+          <div class="pi-body">
+            <p class="pi-status"><span class="dot dot-em" aria-hidden="true"></span>Development complete, v0.4.0</p>
+            <h3><a class="pi-main" href="#calmquest">CALMQUEST</a></h3>
+            <p>A cozy open-world game for unwinding after work, with a rule-based comfort engine and consent-gated research data.</p>
+            <ul class="pi-nums"><li><b>1,437</b> tests and checks</li><li><b>7 → 2</b> HUD panels</li></ul>
+            <p class="pi-stack">Game UX · Godot 4 · GDScript</p>
+          </div>
+        </li>
+        <li class="pi-card pi-c" data-fade>
+          <div class="pi-media"><img src="assets/deafsapp-field-4-640.webp" width="640" height="480" loading="lazy" decoding="async" style="object-position: 60% 50%" alt="A DEAFSAPP session with students at the partner school."></div>
+          <div class="pi-body">
+            <p class="pi-status"><span class="dot dot-amber" aria-hidden="true"></span>National finalist, LIDM 2023</p>
+            <h3><a class="pi-main" href="#deafsapp">DEAFSAPP</a></h3>
+            <p>A Flutter app for learning and communicating in Indonesian Sign Language, made with Deaf students and their teachers.</p>
+            <p class="pi-stack">Flutter · AR · BISINDO</p>
+          </div>
+        </li>
+        <li class="pi-card pi-c pi-dark" data-fade>
+          <div class="pi-media"><img src="assets/voldo-web/dashboard.webp" width="1920" height="1567" loading="lazy" decoding="async" style="object-position: top left" alt="VOLDO for Organizers dashboard concept."></div>
+          <div class="pi-body">
+            <p class="pi-status"><span class="dot dot-soon" aria-hidden="true"></span>Design in progress</p>
+            <h3><a class="pi-main" href="#voldo">VOLDO</a></h3>
+            <p>A volunteer and social-impact app: 80+ Figma screens for three roles and an admin panel, plus a web concept for organisers.</p>
+            <p class="pi-stack">Figma · design system · role-based flows</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================ ABOUT (editorial split, photo bleeds to the edge) ============================ -->
+  <section id="about" class="about-split" aria-labelledby="about-title">
+    <figure class="about-photo" data-about-photo>
+      <div class="about-photo-inner">
+        <img src="assets/me-1200.webp" srcset="assets/me-700.webp 700w, assets/me-1200.webp 1200w" sizes="(min-width: 1024px) 50vw, 100vw" width="1200" height="1803" loading="lazy" decoding="async" alt="Black-and-white editorial photo of Dul Kipli Kurniawan in a dark suit, reclining on a tubular steel chair with an open magazine resting over his face."/>
+      </div>
+      <p class="about-overlay" aria-hidden="true"><span>Beyond</span><span>the code</span></p>
+    </figure>
+    <div class="about-copy">
+      <p class="eyebrow">About</p>
+      <h2 id="about-title" class="about-title" data-scrub-words>Designing products that are easy to use, and being honest about what has been tested.</h2>
+      <div class="about-text" data-stagger>
+        <p data-fade>I studied Information Systems at Universitas Muhammadiyah Sumatera Utara (UMSU) and have worked across UI/UX design, Flutter development and AI application development. My thesis on BISINDO sign-language technology at SLB Melati Aisyah taught me that an accessible tool depends as much on careful evaluation as on working code.</p>
+        <p data-fade>In 2026 I completed the IBM AI Engineering and IBM Data Science professional certificates and built a reproducible forecasting project. I am looking for remote product design and UX/UI work.</p>
+        <dl class="mini-facts" data-fade>
+          <div><dt>Education</dt><dd>S.Kom, Information Systems, UMSU · Oct 2019 – Aug 2023 · GPA 3.70 / 4.00, cum laude</dd></div>
+          <div><dt>Languages</dt><dd>Indonesian (native) · English B2 (IELTS 5.5)</dd></div>
+          <div><dt>Based in</dt><dd>Medan, North Sumatra, Indonesia</dd></div>
+        </dl>
+        <a class="text-link" data-fade href="assets/CV_DUL%20KIPLI%20KURNIAWAN.pdf">Read the full CV <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ DEAFSAPP (light, airy) ============================ -->
+
+  <!-- ============================ PARLINE ============================ -->
+  <section id="parline" class="pl" aria-labelledby="pl-title">
+    <div class="max-w-container mx-auto px-5 sm:px-10">
+      <div class="ds-head pl-head">
+        <div>
+          <p class="eyebrow">Featured project · 2026</p>
+          <h2 id="pl-title" class="ds-title" data-split-lines>ParLine</h2>
+        </div>
+        <p class="ds-lead" data-fade>No lost counts, no blind orders. An offline-first app for a multi-branch café and bakery chain, from the first sketch to a tested Flutter app, API and forecasting pipeline.</p>
+      </div>
+
+      <dl class="ds-meta" data-stagger>
+        <div data-fade><dt>Role</dt><dd>Solo: product and UX design, app, API and data</dd></div>
+        <div data-fade><dt>Built with</dt><dd>Flutter, Riverpod, Drift · FastAPI, DuckDB · LightGBM</dd></div>
+        <div data-fade><dt>Status</dt><dd>Working demo on simulated data</dd></div>
+        <div data-fade><dt>Source</dt><dd><a href="https://github.com/dkiplikurniawan/parline" rel="noopener">github.com/dkiplikurniawan/parline</a></dd></div>
+      </dl>
+
+      <figure class="pl-hero" data-fade>
+        <img src="assets/parline/hero-1600.webp" srcset="assets/parline/hero-900.webp 900w, assets/parline/hero-1600.webp 1600w" sizes="(min-width: 1280px) 1200px, 92vw" width="1600" height="831" loading="lazy" decoding="async" alt="Four ParLine phone screens: the staff home with 27 of 50 items needing attention, the conflict sheet asking Keep my count or Use server count, a recommended order of 60 croissants with a likely need of 170 to 265, and the manager overview with IDR 10.5 million at risk.">
+      </figure>
+
+      <div class="pl-grid">
+        <figure class="pl-video" data-fade>
+          <video src="assets/parline/offline-conflict-flow.mp4" width="420" height="742" muted loop playsinline preload="metadata" data-autoplay aria-label="Screen recording: an offline count is queued, uploads when the connection returns, and a conflict asks the user to choose between two counts."></video>
+          <figcaption>The offline flow, rendered from the app in demo mode.</figcaption>
+        </figure>
+        <div>
+          <h3 class="pl-sub" data-fade>Designed for the moment things go wrong</h3>
+          <ol class="pl-points" data-stagger>
+            <li data-fade><b>Saved on the phone first.</b> A count survives a dropped connection, with five seconds to undo and a pill that always says where it is.</li>
+            <li data-fade><b>No silent overwrites.</b> When two people counted the same shelf, the app shows both numbers and asks which one to keep.</li>
+            <li data-fade><b>Orders that explain themselves.</b> Every quantity comes with its likely range and a “Why this number?” card: payday, holidays, shelf life, minimum order.</li>
+          </ol>
+          <dl class="pl-nums" data-stagger>
+            <div data-fade><dt>91.1%</dt><dd>of 7-day order windows covered at p90, target 90</dd></div>
+            <div data-fade><dt>31.2%</dt><dd>lower cost than the simple baseline in replay</dd></div>
+            <div data-fade><dt>239</dt><dd>Flutter and Python tests, run in CI</dd></div>
+          </dl>
+          <div class="pl-ctas" data-fade>
+            <a class="btn btn-dark btn-lg" data-magnetic href="parline.html">Read the case study <span class="btn-arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-light btn-lg" href="https://github.com/dkiplikurniawan/parline" rel="noopener">Source on GitHub <span class="btn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+      <p class="pl-fine">Every branch, product and number in the app comes from a deterministic simulator. The usability test is planned, not run.</p>
+    </div>
+  </section>
+
+  <!-- ============================ K&D FLORÉ ============================ -->
+  <section id="kdflore" class="kd" aria-labelledby="kd-title">
+    <div class="kd-glow" aria-hidden="true"></div>
+    <div class="max-w-container mx-auto px-5 sm:px-10 relative">
+      <div class="kd-head">
+        <div>
+          <p class="status-line" data-fade><span class="dot dot-live" aria-hidden="true"></span>Live · kdflore.github.io</p>
+          <h2 id="kd-title" class="kd-title" data-fade><img src="assets/kd-flore/logo-krem.svg" width="1102" height="200" alt="K&amp;D Floré"></h2>
+        </div>
+        <p class="kd-lead" data-fade>A bouquet shop in Darussalam, Banda Aceh, where the website's only job is to help a buyer put together a complete order, then open WhatsApp with it already written out.</p>
+      </div>
+
+      <div class="kd-stage" data-fade>
+        <div class="kd-browser">
+          <div class="kd-browser-top" aria-hidden="true"><i></i><i></i><i></i><span>kdflore.github.io</span></div>
+          <img src="assets/kd-flore/home-1440.webp" srcset="assets/kd-flore/home-800.webp 800w, assets/kd-flore/home-1440.webp 1440w" sizes="(min-width: 1280px) 900px, 80vw" width="1440" height="900" loading="lazy" decoding="async" alt="K&amp;D Floré home page on deep bordeaux with a 3D bouquet of burgundy roses on a wooden pedestal.">
+        </div>
+        <figure class="kd-phone kd-phone-1"><img src="assets/kd-flore/phone-sheet.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Order sheet on a phone: collect yourself or send a Gojek or Grab driver, then pick a day."></figure>
+        <figure class="kd-phone kd-phone-2"><img src="assets/kd-flore/phone-rancang.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Custom bouquet page on a phone: a budget slider with an estimate of about 11 mixed stems."></figure>
+      </div>
+
+      <div class="kd-cols" data-stagger>
+        <div data-fade><span class="kd-num">4</span><p>questions in the order sheet: how to collect, day, time and name</p></div>
+        <div data-fade><span class="kd-num">0</span><p>accounts, carts or payments. The florist confirms stock in the chat first</p></div>
+        <div data-fade><span class="kd-num">3D</span><p>bouquet scenes made in Blender, shown with a small WebGL viewer written for the site</p></div>
+      </div>
+      <div class="kd-ctas" data-fade>
+        <a class="btn btn-white btn-lg" data-magnetic href="kd-flore.html">Read the case study <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        <a class="btn kd-btn-outline btn-lg" href="https://kdflore.github.io/" rel="noopener">Visit the live site <span class="btn-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="deafsapp" class="ds" aria-labelledby="deafsapp-title">
+    <div class="max-w-container mx-auto px-5 sm:px-10">
+      <div class="ds-head">
+        <div>
+          <p class="eyebrow">Featured project</p>
+          <h2 id="deafsapp-title" class="ds-title" data-split-lines>DEAFSAPP</h2>
+        </div>
+        <p class="ds-lead" data-fade>A Flutter app for learning and communicating in Indonesian Sign Language (BISINDO), made with Deaf students and their teachers at SLB Melati Aisyah, Medan.</p>
+      </div>
+
+      <dl class="ds-meta" data-stagger>
+        <div data-fade><dt>Role</dt><dd>Lead software developer, team project</dd></div>
+        <div data-fade><dt>Context</dt><dd>Undergraduate thesis, 2022–2023</dd></div>
+        <div data-fade><dt>Recognition</dt><dd>National finalist, LIDM 2023</dd></div>
+        <div data-fade><dt>Copyright</dt><dd>Hak Cipta EC00202341333, DJKI</dd></div>
+      </dl>
+
+      <div class="ds-problem" data-fade>
+        <p class="eyebrow">The problem</p>
+        <p>Deaf and hard-of-hearing students and their hearing teachers had few practical BISINDO tools that run on an ordinary smartphone without sensor gloves. The 2023 recognition model and AR code were lost; the surviving V1 Flutter code is <a href="https://github.com/dkiplikurniawan/DEAFSAPP-V1" rel="noopener">public on GitHub</a>.</p>
+      </div>
+
+      <div class="ds-flow pipeline" id="pipeline" data-active-stage="0">
+        <div class="ds-gallery" data-gallery aria-label="DEAFSAPP in the field: photos from the partner school and the LIDM 2023 national finals" role="region">
+          <div class="g-stack" tabindex="0" aria-label="Photo gallery, scroll sideways on small screens">
+            <figure class="g-slide" data-i="0">
+              <img src="assets/deafsapp-field-4-1100.webp" srcset="assets/deafsapp-field-4-640.webp 640w, assets/deafsapp-field-4-1100.webp 1100w" sizes="(min-width: 1024px) 45vw, 82vw" width="1100" height="825" loading="lazy" decoding="async" style="object-position: 60% 50%" alt="A session with students at the partner school: three students at a desk with a laptop and printed forms."/>
+              <figcaption><span class="g-idx">01</span>Working with students at the school</figcaption>
+            </figure>
+            <figure class="g-slide" data-i="1">
+              <img src="assets/deafsapp-field-3-1100.webp" srcset="assets/deafsapp-field-3-640.webp 640w, assets/deafsapp-field-3-1100.webp 1100w" sizes="(min-width: 1024px) 45vw, 82vw" width="1100" height="825" loading="lazy" decoding="async" style="object-position: 50% 55%" alt="Group photo of the UMSU team with students and teachers in front of the partner school."/>
+              <figcaption><span class="g-idx">02</span>With students and teachers at the partner school</figcaption>
+            </figure>
+            <figure class="g-slide" data-i="2">
+              <img src="assets/deafsapp-field-2-1100.webp" srcset="assets/deafsapp-field-2-640.webp 640w, assets/deafsapp-field-2-1100.webp 1100w" sizes="(min-width: 1024px) 45vw, 82vw" width="1100" height="1467" loading="lazy" decoding="async" style="object-position: 50% 35%" alt="Two UMSU team members in blue university jackets, seen from behind, looking at exhibition posters."/>
+              <figcaption><span class="g-idx">03</span>The UMSU team at the national finals</figcaption>
+            </figure>
+            <figure class="g-slide" data-i="3">
+              <img src="assets/deafsapp-field-1-1100.webp" srcset="assets/deafsapp-field-1-640.webp 640w, assets/deafsapp-field-1-1100.webp 1100w" sizes="(min-width: 1024px) 45vw, 82vw" width="1100" height="1467" loading="lazy" decoding="async" style="object-position: 50% 72%" alt="The team and LIDM organisers on stage in front of the Lomba Inovasi Digital Mahasiswa backdrop."/>
+              <figcaption><span class="g-idx">04</span>LIDM 2023 national finals, Universitas Pendidikan Indonesia</figcaption>
+            </figure>
+            <figure class="g-slide" data-i="4">
+              <img src="assets/deafsapp-field-5-1100.webp" srcset="assets/deafsapp-field-5-640.webp 640w, assets/deafsapp-field-5-1100.webp 1100w" sizes="(min-width: 1024px) 45vw, 82vw" width="1100" height="1465" loading="lazy" decoding="async" style="object-position: 50% 70%" alt="Three team members in front of the LIDM banner reading Universitas Pendidikan Indonesia, Bandung, 4–6 July 2023."/>
+              <figcaption><span class="g-idx">05</span>Bandung, 4–6 July 2023</figcaption>
+            </figure>
+          </div>
+          <div class="g-meta" aria-hidden="true">
+            <span class="g-count"><span class="g-cur">01</span> / 05</span>
+            <span class="g-bar"><span></span></span>
+            <span class="g-label">In the field</span>
+          </div>
+        </div>
+        <ol class="ds-steps stages" aria-label="DEAFSAPP pipeline stages">
+          <li class="stage" data-stage="1">
+            <span class="ds-step-num" aria-hidden="true">1.</span>
+            <div>
+              <h3>Camera input</h3>
+              <p>The phone's camera records a person signing. No gloves or sensors: the goal was an ordinary smartphone.</p>
+              <p class="ds-ev"><span class="ev ev-reported">Reported in thesis</span> The public V1 code does not access the camera.</p>
+            </div>
+          </li>
+          <li class="stage" data-stage="2">
+            <span class="ds-step-num" aria-hidden="true">2.</span>
+            <div>
+              <h3>Landmark extraction</h3>
+              <p>Each frame is reduced to MediaPipe hand and pose landmarks: a few dozen coordinates instead of a full image, so the model needs far less data and computation.</p>
+              <p class="ds-ev"><span class="ev ev-reported">Reported in thesis</span></p>
+            </div>
+          </li>
+          <li class="stage" data-stage="3">
+            <span class="ds-step-num" aria-hidden="true">3.</span>
+            <div>
+              <h3>Temporal processing &amp; gesture recognition</h3>
+              <p>Landmark sequences over time are classified as one of <strong>26 dynamic BISINDO signs</strong>. The test split and signer independence are undocumented, so the reported accuracy is not a measure of performance on new signers.</p>
+              <p class="ds-ev"><span class="ev ev-reported">Reported in thesis</span></p>
+            </div>
+          </li>
+          <li class="stage" data-stage="4">
+            <span class="ds-step-num" aria-hidden="true">4.</span>
+            <div>
+              <h3>Accessible output &amp; feedback</h3>
+              <p>Recognised signs become text and speech. In the other direction, a hearing person's speech is transcribed live on screen. AR sign visualisation was part of the thesis design.</p>
+              <p class="ds-ev"><span class="ev ev-done">In public code</span> speech-to-text <span class="ev ev-reported">Reported in thesis</span> text &amp; speech output <span class="ev ev-placeholder">Placeholder</span> AR screen</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="ds-numbers">
+        <div class="ds-numbers-head" data-fade><p class="eyebrow">Reported results</p><p>From the 2023 thesis. The evaluation data is not public.</p></div>
+        <div class="ds-number" data-fade><p class="ds-value"><span class="odo" data-count="76.1">76.1</span><span class="ds-unit">%</span></p><p class="ds-label">Recognition accuracy</p><p class="ds-note">26 dynamic sign sequences</p></div>
+        <div class="ds-number" data-fade><p class="ds-value"><span class="odo" data-count="76.5">76.5</span></p><p class="ds-label">Usability score</p><p class="ds-note">Instrument (SUS or % positive) being confirmed</p></div>
+        <div class="ds-number" data-fade><p class="ds-value"><span class="odo" data-count="17">17</span><span class="ds-plus">+</span><span class="odo" data-count="8">8</span></p><p class="ds-label">Field-test participants</p><p class="ds-note">Students + teachers, one school</p></div>
+        <div class="ds-number" data-fade><p class="ds-value ds-word">Finalist</p><p class="ds-label">LIDM 2023, national level</p><p class="ds-note">Puspresnas, Kemendikbudristek</p></div>
+      </div>
+
+      <div class="ds-links" data-fade>
+        <a class="btn btn-dark btn-lg" href="deafsapp.html">Read the full case study <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        <a class="btn btn-light btn-lg" href="https://github.com/dkiplikurniawan/DEAFSAPP-V1" rel="noopener">V1 source on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CALMQUEST (Paragon-style: sticky headline, polaroids scroll over it) ============================ -->
+  <section id="calmquest" class="cq" aria-labelledby="cq-title">
+    <div class="cq-marquee" aria-hidden="true" data-marquee>
+      <div class="cq-marquee-track">
+        <p><span>Calmquest</span><i>//</i><span>The Lost Light</span><i>//</i><span>Rest is the quest</span><i>//</i></p>
+        <p><span>Calmquest</span><i>//</i><span>The Lost Light</span><i>//</i><span>Rest is the quest</span><i>//</i></p>
+      </div>
+    </div>
+
+    <div class="cq-gallery">
+      <div class="cq-sticky">
+        <p class="cq-kicker">Featured project · CALMQUEST: The Lost Light</p>
+        <h2 id="cq-title" class="cq-title"><span class="sr-only">CALMQUEST: </span><span class="cq-title-text" data-cq-title>Rest Is The Quest</span></h2>
+        <p class="cq-sub">An open-world 2D cozy game to unwind after work. Built solo in Godot&nbsp;4.</p>
+      </div>
+
+      <ul class="cq-list" aria-label="Screenshots from CALMQUEST">
+        <li class="cq-item"><figure class="polaroid"><div class="polaroid-photo"><img src="assets/calmquest/spirit-village.webp" width="720" height="576" loading="lazy" decoding="async" alt="The spirit village from above: cottages, a market stall, a notice board and the player talking to a villager named Fennel."/></div><figcaption>Spirit Village</figcaption></figure></li>
+        <li class="cq-item"><figure class="polaroid"><div class="polaroid-photo"><img src="assets/calmquest/misty-pinewood.webp" width="720" height="576" loading="lazy" decoding="async" alt="Misty Pinewood: pine trees under drifting fog, a fox, and a small shadow creature waiting to be comforted with light."/></div><figcaption>Misty Pinewood</figcaption></figure></li>
+        <li class="cq-item"><figure class="polaroid"><div class="polaroid-photo"><img src="assets/calmquest/echo-caverns.webp" width="720" height="576" loading="lazy" decoding="async" alt="Echo Caverns: a crystal light-beam puzzle on a purple tiled floor, with the prompt Turn the crystal."/></div><figcaption>Echo Caverns</figcaption></figure></li>
+        <li class="cq-item"><figure class="polaroid"><div class="polaroid-photo"><img src="assets/calmquest/lighthouse.webp" width="720" height="576" loading="lazy" decoding="async" alt="Act 2 at night: the old lighthouse shines again and a banner reads Hearthstone found! Wren moved into the village!"/></div><figcaption>Relight the lighthouse</figcaption></figure></li>
+        <li class="cq-item"><figure class="polaroid"><div class="polaroid-photo"><img src="assets/calmquest/frostbloom.webp" width="720" height="576" loading="lazy" decoding="async" alt="Frostbloom Highlands under a green aurora, snowy pines and a Hearthstone found banner."/></div><figcaption>Frostbloom Highlands</figcaption></figure></li>
+        <li class="cq-item"><figure class="polaroid"><div class="polaroid-photo"><img src="assets/calmquest/sunset-hill.webp" width="720" height="576" loading="lazy" decoding="async" alt="A rest spot on Sunset Hill with two options: Breathe with Lumi, or Stand up."/></div><figcaption>A quiet rest spot</figcaption></figure></li>
+        <li class="cq-item"><figure class="polaroid"><div class="polaroid-photo"><img src="assets/calmquest/mood-check.webp" width="720" height="576" loading="lazy" decoding="async" alt="An optional mood check with five drawn faces from Tense to Peaceful, a Don't ask again box and a Skip button."/></div><figcaption>How are you feeling?</figcaption></figure></li>
+        <li class="cq-item"><figure class="polaroid"><div class="polaroid-photo"><img src="assets/calmquest/breathe.webp" width="720" height="576" loading="lazy" decoding="async" alt="Breathe with Lumi: a glowing light spirit pulses slowly while the screen reads Breathe in, press any key to stop."/></div><figcaption>Breathe with Lumi</figcaption></figure></li>
+        <li class="cq-item"><figure class="polaroid"><div class="polaroid-photo"><img src="assets/calmquest/before-you-go.webp" width="720" height="576" loading="lazy" decoding="async" alt="The Before you go summary listing the quests finished and places found in the session, with an optional mood question."/></div><figcaption>Before you go…</figcaption></figure></li>
+        <li class="cq-item"><figure class="polaroid"><div class="polaroid-photo"><img src="assets/calmquest/study-mode.webp" width="720" height="576" loading="lazy" decoding="async" alt="The hidden Study setup screen: participant code, session length of 10, 15 or 20 minutes, and language."/></div><figcaption>Study Mode</figcaption></figure></li>
+        <li class="cq-item"><figure class="polaroid"><div class="polaroid-photo"><img src="assets/calmquest/finale.webp" width="720" height="576" loading="lazy" decoding="async" alt="The finale: villagers gather around the Heart Tree as the light returns to Lumeria."/></div><figcaption>The light returns</figcaption></figure></li>
+      </ul>
+    </div>
+
+    <!-- Case details on polaroid paper -->
+    <div class="cq-case">
+      <div class="max-w-container mx-auto px-5 sm:px-10">
+        <div class="cq-head">
+          <div>
+            <p class="eyebrow">Game development · HCI · Data science</p>
+            <h3 class="cq-display" data-split-lines>Fun first, transparent always</h3>
+          </div>
+          <div>
+            <p class="cq-lead" data-fade>Many “relaxation” apps measure people without explaining how, or lean on black-box AI that claims to know how someone feels. CALMQUEST takes the opposite path: a complete game with no fail states, where every adaptation is a named, documented, unit-tested rule and every research datum needs explicit consent.</p>
+            <ul class="cq-status" data-fade>
+              <li><span class="status status-done">Development complete · v0.4.0, Oct 2026</span></li>
+              <li><span class="status status-progress">Human evaluation planned</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <dl class="ds-meta cq-meta" data-stagger>
+          <div data-fade><dt>Role</dt><dd>Solo developer &amp; researcher</dd></div>
+          <div data-fade><dt>Built with</dt><dd>Godot 4.7, typed GDScript, Python 3.12</dd></div>
+          <div data-fade><dt>Gameplay</dt><dd>Exploration, crafting, farming, fishing, cooking, puzzles</dd></div>
+          <div data-fade><dt>Next</dt><dd>Usability pilot, then a crossover study with 30 adults</dd></div>
+        </dl>
+
+        <div class="ds-numbers cq-numbers">
+          <div class="ds-numbers-head" data-fade><p class="eyebrow">At a glance</p><p>From the v0.4.0 project report, October 2026.</p></div>
+          <div class="ds-number" data-fade><p class="ds-value"><span class="odo" data-count="1,437">1,437</span></p><p class="ds-label">Automated tests &amp; checks</p><p class="ds-note">188 unit tests + 1,249 scenario checks</p></div>
+          <div class="ds-number" data-fade><p class="ds-value"><span class="odo" data-count="9">9</span><span class="ds-plus">+</span><span class="odo" data-count="4">4</span></p><p class="ds-label">Regions, isles &amp; caves</p><p class="ds-note">10,240 × 6,144 px world, streamed in chunks</p></div>
+          <div class="ds-number" data-fade><p class="ds-value"><span class="odo" data-count="18">18</span><span class="ds-unit">/18</span></p><p class="ds-label">Quality checks passing</p><p class="ds-note">Latest full run · about 61 fps on an RTX 3050</p></div>
+          <div class="ds-number" data-fade><p class="ds-value"><span class="odo" data-count="0">0</span></p><p class="ds-label">Lines of network code</p><p class="ds-note">Nothing leaves the device · EN &amp; ID, switchable live</p></div>
+        </div>
+
+        <!-- Explainable adaptation: a live, readable rule table -->
+        <div class="cq-engine" data-comfort>
+          <div class="cq-engine-copy">
+            <p class="eyebrow">Explainable adaptation</p>
+            <h4 class="cq-h" data-split-lines>A glass box, not a black box</h4>
+            <p data-fade>The Adaptive Comfort Engine is a deterministic module with no machine-learning model, so every rule can be read, tested and audited. It uses only what the player does on purpose: an optional 0–10 check-in, and their own choice of mode.</p>
+            <p class="cq-aside" data-fade><strong>Why rules, not ML?</strong> With no player data yet, a model would be untestable and unexplainable. Rules form a transparent baseline that any future personalisation model has to beat.</p>
+          </div>
+          <div class="cq-engine-card" data-fade>
+            <div class="cq-checkin" data-comfort-ui hidden>
+              <div class="cq-checkin-row">
+                <label for="cq-stress">Try the check-in: how stressed do you feel?</label>
+                <output id="cq-stress-out" for="cq-stress">5</output>
+              </div>
+              <input id="cq-stress" type="range" min="0" max="10" step="1" value="5" aria-describedby="cq-suggest"/>
+              <div class="cq-scale" aria-hidden="true"><span>0 · calm</span><span>10 · very stressed</span></div>
+              <p id="cq-suggest" class="cq-suggest" aria-live="polite"></p>
+              <div class="cq-modes" role="group" aria-label="Comfort mode, the player decides">
+                <button type="button" data-mode="gentle" aria-pressed="false">Gentle</button>
+                <button type="button" data-mode="balanced" aria-pressed="true">Balanced</button>
+                <button type="button" data-mode="playful" aria-pressed="false">Playful</button>
+                <button type="button" class="cq-skip" data-skip aria-pressed="false">Skip check-in</button>
+              </div>
+            </div>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Comfort mode parameters">
+              <table class="cq-params" data-mode="balanced">
+                <caption>Every parameter is named and bounded</caption>
+                <thead><tr><th scope="col">Parameter</th><th scope="col" data-col="gentle">Gentle</th><th scope="col" data-col="balanced">Balanced</th><th scope="col" data-col="playful">Playful</th><th scope="col">Bounds</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Interaction reach (px)</th><td data-col="gentle">104</td><td data-col="balanced">72</td><td data-col="playful">64</td><td>40–140</td></tr>
+                  <tr><th scope="row">Light movement ×</th><td data-col="gentle">0.35</td><td data-col="balanced">1.0</td><td data-col="playful">1.5</td><td>0–2</td></tr>
+                  <tr><th scope="row">Guiding glow</th><td data-col="gentle">on</td><td data-col="balanced">off</td><td data-col="playful">off</td><td>–</td></tr>
+                  <tr><th scope="row">Bonus Prism Motes</th><td data-col="gentle">0</td><td data-col="balanced">0</td><td data-col="playful">3</td><td>0–3</td></tr>
+                  <tr><th scope="row">Lantern Catch lanterns</th><td data-col="gentle">6</td><td data-col="balanced">8</td><td data-col="playful">10 (+2)</td><td>3–12</td></tr>
+                  <tr><th scope="row">Lantern drift (px/s)</th><td data-col="gentle">6</td><td data-col="balanced">18</td><td data-col="playful">30</td><td>0–40</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="cq-rule">The engine never raises difficulty on its own, and never treats speed, pauses or mistakes as signs of stress.</p>
+          </div>
+        </div>
+
+        <!-- Privacy + quality -->
+        <div class="cq-two">
+          <div class="cq-panel" data-fade>
+            <p class="eyebrow">Privacy by design</p>
+            <h4 class="cq-h cq-h-sm">Privacy you can verify</h4>
+            <dl class="cq-principles">
+              <div><dt>Nothing by default</dt><dd>The normal game stores no research data.</dd></div>
+              <div><dt>Consent first</dt><dd>Rows are written only after an unticked-by-default checkbox.</dd></div>
+              <div><dt>Nothing identifying</dt><dd>No name, email, account, location or device id.</dd></div>
+              <div><dt>Stays on device</dt><dd>No network code, analytics or trackers.</dd></div>
+              <div><dt>Player control</dt><dd>Export, open folder, delete and reset in-game.</dd></div>
+            </dl>
+          </div>
+          <div class="cq-panel" data-fade>
+            <p class="eyebrow">Quality</p>
+            <h4 class="cq-h cq-h-sm">One command, 18 checks</h4>
+            <ul class="cq-bars" data-bars>
+              <li style="--v:.277"><span class="cq-bar-label">Unit tests on pure logic</span><span class="cq-bar"><span></span></span><span class="cq-bar-n">188</span></li>
+              <li style="--v:1"><span class="cq-bar-label">Smoke &amp; reachability checks</span><span class="cq-bar"><span></span></span><span class="cq-bar-n">678</span></li>
+              <li style="--v:.584"><span class="cq-bar-label">Overworld: plays Acts 1–3, saves, relaunches</span><span class="cq-bar"><span></span></span><span class="cq-bar-n">396</span></li>
+              <li style="--v:.258"><span class="cq-bar-label">UI checks in both languages</span><span class="cq-bar"><span></span></span><span class="cq-bar-n">175</span></li>
+              <li style="--v:.044"><span class="cq-bar-label">Python &amp; music-tool tests</span><span class="cq-bar"><span></span></span><span class="cq-bar-n">30</span></li>
+            </ul>
+            <p class="cq-small">A hidden Study Mode runs the exact same build for research sessions, writing consent-gated CSV files that a tested Python pipeline analyses.</p>
+          </div>
+        </div>
+
+        <!-- Planned evaluation -->
+        <div class="cq-study" data-fade>
+          <div class="cq-study-copy">
+            <p class="eyebrow eyebrow-dark">Planned evaluation</p>
+            <h4 class="cq-h cq-h-light">The claim has to be earned with people</h4>
+            <p>Does a 15-minute CALMQUEST session reduce state anxiety (STAI-S) in working adults more than a neutral video of equal length? A randomised, counterbalanced AB/BA crossover with 30 working adults: each person is their own control.</p>
+          </div>
+          <ol class="cq-procedure" aria-label="Session procedure, about 45 minutes">
+            <li><span>Rest</span>3 min</li>
+            <li class="cq-t">T0</li>
+            <li><span>Mild stressor</span>5 min arithmetic</li>
+            <li class="cq-t">T1</li>
+            <li class="cq-ab"><span>A · CALMQUEST</span><span>B · Neutral video</span>15 min</li>
+            <li class="cq-t">T2</li>
+          </ol>
+          <div class="cq-power">
+            <p class="cq-power-title">Statistical power for a medium effect (d<sub>z</sub> = 0.5, α = .05)</p>
+            <div class="cq-power-row"><span>Crossover, n = 30</span><span class="cq-meter"><span style="--v:.75"></span></span><strong>≈ 0.75</strong></div>
+            <div class="cq-power-row"><span>Two groups of 15</span><span class="cq-meter"><span style="--v:.26"></span></span><strong>≈ 0.26</strong></div>
+          </div>
+        </div>
+
+        <!-- Roadmap -->
+        <div class="cq-roadmap">
+          <div class="cq-roadmap-head" data-fade><p class="eyebrow">Roadmap</p><p>Planned estimates. Study dates depend on ethical clearance.</p></div>
+          <ol class="cq-road" data-road>
+            <li class="is-done" data-fade><span class="cq-when">Oct 2026</span><strong>v0.4.0 complete</strong><span>Game, research tooling, docs</span></li>
+            <li data-fade><span class="cq-when">Oct–Nov 2026</span><strong>Usability pilot</strong><span>5–8 adults, think-aloud, SUS</span></li>
+            <li data-fade><span class="cq-when">Nov–Dec 2026</span><strong>Crossover study</strong><span>30 participants, 60 sessions</span></li>
+            <li data-fade><span class="cq-when">Jan 2027</span><strong>Analysis &amp; paper</strong><span>Peer-reviewed journal</span></li>
+            <li data-fade><span class="cq-when">Q2 2027</span><strong>Steam release</strong><span>PC, gamepad, Steam Deck</span></li>
+            <li data-fade><span class="cq-when">H2 2027</span><strong>Mobile</strong><span>Android and iOS</span></li>
+          </ol>
+        </div>
+
+        <div class="cq-foot">
+          <p class="cq-claim" data-fade><strong>A note on claims.</strong> CALMQUEST is an entertainment prototype oriented toward well-being. It is not a medical device and does not diagnose, treat or measure stress. It has not been play-tested with people yet; it is verified by automated tests and scripted screenshots.</p>
+          <div class="ds-links cq-links" data-fade>
+            <a class="btn btn-dark btn-lg" data-magnetic href="calmquest.html">Read the design case study <span class="btn-arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-light btn-lg" href="assets/CALMQUEST_Project_Report.pdf">Project report (PDF)</a>
+            <a class="btn btn-light btn-lg" href="https://github.com/dkiplikurniawan/calmquest" rel="noopener">Source on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ VOLDO 3D ============================ -->
+  <section id="voldo" class="voldo" aria-labelledby="voldo-title">
+    <div class="voldo-glow" aria-hidden="true"></div>
+    <div class="max-w-container mx-auto px-5 sm:px-10 relative">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-hairline-dark">
+        <div class="max-w-3xl">
+          <p class="status-line" data-fade><span class="ping" aria-hidden="true"></span>Latest project · Design in progress (Figma)</p>
+          <h2 id="voldo-title" class="display-title mt-4" data-split-lines>VOLDO</h2>
+          <p class="display-sub" data-fade>A volunteer and social-impact app, formerly SUCARE</p>
+          <p class="voldo-copy" data-fade>Three roles (volunteer, donor, organiser) plus an admin panel across 80+ Figma screens, designed to make grassroots programmes easier to find and join. A design project, not a built app.</p>
+          <ul class="tag-row" data-fade><li>Figma</li><li>UI/UX design</li><li>Design system</li><li>Role-based flows</li></ul>
+        </div>
+      </div>
+
+      <div class="phone-stage" data-phones>
+        <div class="phone-rig">
+          <figure class="phone phone-left"><div class="phone-screen"><span class="island" aria-hidden="true"></span><img src="assets/voldo-home.webp" width="360" height="1309" loading="lazy" alt="VOLDO home screen: greeting, search bar, category filters, and a recommended volunteer programme card with an SDG 4 tag."/></div></figure>
+          <figure class="phone phone-center"><div class="phone-screen"><span class="island" aria-hidden="true"></span><img src="assets/voldo-feed.webp" width="360" height="1987" loading="lazy" alt="VOLDO community feed: weekly impact summary, a featured volunteer story and recent stories."/></div></figure>
+          <figure class="phone phone-right"><div class="phone-screen"><span class="island" aria-hidden="true"></span><img src="assets/voldo-story-detail.webp" width="360" height="2363" loading="lazy" alt="VOLDO story detail screen with an article layout, photos and comments."/></div></figure>
+        </div>
+        <div class="phone-floor" aria-hidden="true"></div>
+      </div>
+
+      <ol class="flow-cards" data-stagger>
+        <li data-fade><span>01 · Home &amp; discovery</span><h3>Find a programme</h3><p>Category filters, search and recommended programmes with SDG tags.</p></li>
+        <li data-fade><span>02 · Community feed</span><h3>See the impact</h3><p>Weekly impact summary, featured stories and quick updates from the community.</p></li>
+        <li data-fade><span>03 · Story detail</span><h3>Read one story</h3><p>Editorial layout with photos, impact figures and comments.</p></li>
+      </ol>
+      <div class="voldo-web" data-fade>
+        <a class="voldo-web-shot" href="voldo-organizers.html" tabindex="-1" aria-hidden="true"><img src="assets/voldo-web/dashboard.webp" width="1920" height="1567" loading="lazy" alt=""/></a>
+        <div>
+          <h3>VOLDO for Organizers</h3>
+          <p>A web concept for the people who run the programmes: a dashboard that shows which shifts are short, a block-based page editor and a landing page. Drafted with AI support from the phone design, and not tested yet.</p>
+          <a class="btn btn-light btn-lg" data-magnetic href="voldo-organizers.html">Read the case study <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <p class="fine-print">Screens are Figma exports; names and figures shown in them are sample content.</p>
+    </div>
+  </section>
+
+
+  <!-- ============================ SPROUT (coming soon) ============================ -->
+  <section id="sprout" class="sp" aria-labelledby="sp-title">
+    <div class="max-w-container mx-auto px-5 sm:px-10">
+      <div class="sp-grid">
+        <div>
+          <p class="sp-chip" data-fade><span class="dot dot-soon" aria-hidden="true"></span>Coming soon · in design</p>
+          <h2 id="sp-title" class="sp-title" data-split-lines>SPROUT</h2>
+          <p class="sp-lead" data-fade>A modular, 3D-printable walking robot: an Arduino Nano, micro servos, a battery holder and a snap-fit body with two amethyst eyes. It is not built yet, but you can already take it apart.</p>
+          <ul class="sp-list" data-stagger>
+            <li data-fade><b>Forest walk.</b> Scroll, and SPROUT walks along a mossy branch while the camera circles it.</li>
+            <li data-fade><b>Assembly inspector.</b> Turn it, explode it, see inside in X-ray or wireframe, with labelled parts.</li>
+            <li data-fade><b>Six build steps.</b> Each step highlights its parts and moves the camera to them.</li>
+          </ul>
+          <a class="btn btn-emerald btn-lg sp-cta" data-magnetic href="projects/sprout-robot/">Explore SPROUT in 3D <span class="btn-arrow" aria-hidden="true">↗</span></a>
+          <p class="sp-fine" data-fade>The picture is a concept render, not a photo. The 3D page uses a stand-in model built in Three.js until the Blender model is ready.</p>
+        </div>
+        <a class="sp-media" href="projects/sprout-robot/" tabindex="-1" aria-hidden="true" data-fade>
+          <img src="projects/sprout-robot/assets/sprout/sprout-hero.webp" width="1285" height="768" loading="lazy" decoding="async" alt="">
+          <span class="sp-media-tag">Concept render</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SELECTED WORK (numbered list) ============================ -->
+  <section id="work" class="work" aria-labelledby="work-title">
+    <div class="max-w-container mx-auto px-5 sm:px-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2 id="work-title" class="section-title" data-split-lines>Data, design &amp; product</h2>
+        </div>
+        <p class="section-aside" data-fade>Each project is labelled with what it actually is: completed, in progress or conceptual.</p>
+      </div>
+
+      <ol class="work-list" data-stagger>
+        <li class="work-row" data-fade data-preview="assets/parline/hero-900.webp">
+          <span class="work-num">1.0</span>
+          <div class="work-main">
+            <h3>ParLine — offline-first stock counts and calibrated restock orders</h3>
+            <p>A Flutter app for a multi-branch café and bakery chain, with a FastAPI service and a forecasting pipeline. Counts survive a dropped connection, conflicts are shown instead of overwritten, and conformal calibration lifted 7-day p90 coverage from 65.9–79.8% to 91.1% in a backtest on simulated data.</p>
+            <p class="work-meta"><span class="status status-done">Working demo, simulated data</span> Solo · Flutter, FastAPI, DuckDB, LightGBM</p>
+          </div>
+          <div class="work-links">
+            <a class="work-link" href="#parline">See the project <span aria-hidden="true">↑</span></a>
+            <a class="work-link" href="parline.html">Case study <span aria-hidden="true">→</span></a>
+            <a class="work-link" href="https://github.com/dkiplikurniawan/parline" rel="noopener">Source code <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="work-row" data-fade data-preview="assets/kd-flore/home-800.webp">
+          <span class="work-num">2.0</span>
+          <div class="work-main">
+            <h3>K&amp;D FLORÉ — bouquet shop that orders through WhatsApp</h3>
+            <p>Brand identity and a bilingual website for a bouquet shop in Banda Aceh. A four-question order sheet with pick-up times worked out from opening hours, a budget-first custom bouquet, and 3D scenes made in Blender, in plain HTML, CSS and JavaScript.</p>
+            <p class="work-meta"><span class="status status-done">Live, sample prices and stock</span> Solo · Brand, UX, front-end, Blender</p>
+          </div>
+          <div class="work-links">
+            <a class="work-link" href="#kdflore">See the project <span aria-hidden="true">↑</span></a>
+            <a class="work-link" href="kd-flore.html">Case study <span aria-hidden="true">→</span></a>
+            <a class="work-link" href="https://kdflore.github.io/" rel="noopener">Live site <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="work-row" data-fade data-preview="assets/calmquest/spirit-village.webp">
+          <span class="work-num">3.0</span>
+          <div class="work-main">
+            <h3>CALMQUEST: The Lost Light — research-ready cozy game</h3>
+            <p>An open-world 2D game for unwinding after work, with a transparent rule-based comfort engine, consent-gated research data that never leaves the device, and 1,437 automated tests and checks. Ready for a crossover study with 30 adults.</p>
+            <p class="work-meta"><span class="status status-done">Development complete, v0.4.0</span> Solo · Godot 4, GDScript, Python</p>
+          </div>
+          <div class="work-links">
+            <a class="work-link" href="#calmquest">See the project <span aria-hidden="true">↑</span></a>
+            <a class="work-link" href="calmquest.html">Design case study <span aria-hidden="true">→</span></a>
+            <a class="work-link" href="assets/CALMQUEST_Project_Report.pdf">Project report <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="work-row" data-fade data-preview="projects/retail-demand-forecasting/reports/figures/mase_by_year.svg">
+          <span class="work-num">4.0</span>
+          <div class="work-main">
+            <h3>Retail Demand Forecasting &amp; Planning Buffers</h3>
+            <p>Twelve-month forecasts for 110 Australian retail series (ABS data, 1982–2018). ETS cut mean MASE from 1.21 to 1.06 against a seasonal-naive baseline in rolling-origin tests; error-based buffers covered 82% of months against a 90% target.</p>
+            <p class="work-meta"><span class="status status-done">Completed first version</span> Solo · Python, pandas, statsmodels, scikit-learn</p>
+          </div>
+          <div class="work-links">
+            <a class="work-link" href="projects/retail-demand-forecasting/">Results &amp; method <span aria-hidden="true">→</span></a>
+            <a class="work-link" href="https://github.com/dkiplikurniawan/dkiplikurniawan.github.io/tree/main/projects/retail-demand-forecasting" rel="noopener">Source code <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="work-row" data-fade data-preview="assets/voldo-home.webp">
+          <span class="work-num">5.0</span>
+          <div class="work-main">
+            <h3>VOLDO — volunteer &amp; social-impact app</h3>
+            <p>80+ Figma screens for three roles and an admin panel: user flows, role architecture and a consistent design system.</p>
+            <p class="work-meta"><span class="status status-progress">Design in progress</span> Sole designer · Figma</p>
+          </div>
+          <div class="work-links">
+            <a class="work-link" href="#voldo">See the screens <span aria-hidden="true">↑</span></a>
+            <a class="work-link" href="voldo-organizers.html">Web concept case study <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="work-row" data-fade data-preview="projects/sprout-robot/assets/sprout/sprout-hero.webp">
+          <span class="work-num">6.0</span>
+          <div class="work-main">
+            <h3>SPROUT — modular walking robot</h3>
+            <p>A 3D-printable, four-legged robot with an Arduino Nano, micro servos and a snap-fit body. Its page is an interactive Three.js showcase: a scroll-driven forest walk and an assembly inspector with explode, X-ray, wireframe and a six-step build guide.</p>
+            <p class="work-meta"><span class="status status-progress">Coming soon, in design</span> Solo · Three.js, Arduino, 3D printing</p>
+          </div>
+          <div class="work-links">
+            <a class="work-link" href="projects/sprout-robot/">Explore in 3D <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="work-row" data-fade>
+          <span class="work-num">7.0</span>
+          <div class="work-main">
+            <h3>SPASI — café-based productivity &amp; community platform</h3>
+            <p>Formerly RUANGI·JO. A product concept for young urban Indonesians who work and study from cafés: brand identity, mobile UI screens, and a product blueprint with MoSCoW-prioritised requirements and an accessibility review.</p>
+            <p class="work-meta"><span class="status status-concept">Conceptual case study</span> Product &amp; UX designer · Figma, PRD</p>
+          </div>
+        </li>
+        <li class="work-row" data-fade>
+          <span class="work-num">8.0</span>
+          <div class="work-main">
+            <h3>Pangkasin.Id — barber-booking app</h3>
+            <p>UI/UX for a student startup under Wirausaha Merdeka, the national student entrepreneurship programme: user research, high-fidelity wireframes, prototypes and visual guidelines.</p>
+            <p class="work-meta"><span class="status status-done">Completed design work, 2022</span> UI/UX designer · Figma</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <div class="work-preview" aria-hidden="true"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="/></div>
+  </section>
+
+  <!-- ============================ QUOTE ============================ -->
+  <section class="quote" aria-label="Approach">
+    <div class="max-w-container mx-auto px-5 sm:px-10">
+      <blockquote>
+        <p class="quote-text" data-scrub-words>“Accessible technology is only as good as the evidence behind it.”</p>
+      </blockquote>
+      <p class="quote-note" data-fade>That is why every number on this page says where it comes from, and every project says whether it is built, designed or still a concept.</p>
+    </div>
+  </section>
+
+  <!-- ============================ EXPERIENCE ============================ -->
+  <section id="experience" class="experience" aria-labelledby="experience-title">
+    <div class="max-w-container mx-auto px-5 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-14">
+      <div class="lg:col-span-7">
+        <p class="eyebrow">Experience</p>
+        <h2 id="experience-title" class="section-title" data-split-lines>Work &amp; research</h2>
+        <ol class="timeline mt-12" data-stagger>
+          <li class="timeline-item" data-fade>
+            <p class="timeline-when">2022 – Present · Freelance, Medan (remote)</p>
+            <h3>Freelance Mobile Developer &amp; UI/UX Designer</h3>
+            <ul>
+              <li>Build Android and iOS apps with Flutter and Dart for individual and small-business clients, from UI design in Figma to release builds.</li>
+              <li>Deliver data science and data analysis work in Python: cleaning, exploratory analysis, statistical testing, modelling and reports with clear charts.</li>
+            </ul>
+          </li>
+          <li class="timeline-item" data-fade>
+            <p class="timeline-when">2026 · Independent project, Medan</p>
+            <h3>Solo Developer &amp; Researcher — CALMQUEST</h3>
+            <ul>
+              <li>Built a feature-complete open-world 2D cozy game in Godot 4 with typed GDScript, English and Bahasa Indonesia.</li>
+              <li>Designed an explainable, unit-tested adaptive comfort engine and a consent-based Study Mode with a Python analysis pipeline.</li>
+              <li>Wrote the evaluation protocol: a randomised AB/BA crossover study with 30 working adults, STAI-S as the primary measure.</li>
+            </ul>
+          </li>
+          <li class="timeline-item" data-fade>
+            <p class="timeline-when">2022 – 2023 · Thesis &amp; community service, Medan</p>
+            <h3>Lead Software Developer — DEAFSAPP</h3>
+            <ul>
+              <li>Developed a Flutter app for BISINDO learning and communication with SLB Melati Aisyah.</li>
+              <li>Integrated gesture recognition, speech-to-text and AR sign visualisation in the thesis-stage system.</li>
+              <li>Field-tested the app with 17 students and 8 teachers at the school.</li>
+            </ul>
+          </li>
+          <li class="timeline-item" data-fade>
+            <p class="timeline-when">2022 · Internship · Codinglab.id (software house), Medan</p>
+            <h3>UI/UX Designer &amp; AI Application Developer Intern</h3>
+            <ul>
+              <li>Designed responsive interfaces and user flows in Figma for client web applications.</li>
+              <li>Assisted engineers integrating machine learning models into web and mobile back ends.</li>
+              <li>Took part in requirement gathering, sprint planning and design iteration with clients.</li>
+            </ul>
+          </li>
+          <li class="timeline-item" data-fade>
+            <p class="timeline-when">2022 · Wirausaha Merdeka programme, Medan</p>
+            <h3>UI/UX Designer — Pangkasin.Id</h3>
+            <ul><li>Conducted user research and designed high-fidelity prototypes for a barber-booking platform.</li></ul>
+          </li>
+          <li class="timeline-item" data-fade>
+            <p class="timeline-when">2019 – 2023 · Student organisations, UMSU</p>
+            <h3>HIMASI (Research &amp; Technology) and IMM (Community Empowerment)</h3>
+            <ul><li>Organised IT literacy workshops at schools and orphanages; hosted faculty technology seminars as master of ceremonies.</li></ul>
+          </li>
+        </ol>
+      </div>
+
+      <div class="lg:col-span-5 space-y-12">
+        <div data-stagger>
+          <h3 class="side-title" data-fade>Publication</h3>
+          <div class="side-card" data-fade>
+            <p>Kurniawan, D. K. (2022). <cite lang="id">Pengaruh Kecanduan Game Online pada Remaja terhadap Perkembangan Psikolog Anak dengan Tingkat Kecemasan Orang Tua.</cite> <span lang="id">Jurnal Penelitian, Pendidikan dan Pengajaran (JPPP)</span>, 3(2).</p>
+            <p class="side-note">On how online game addiction among adolescents relates to child psychological development and parental anxiety. Sole author.</p>
+            <a class="text-link" href="https://doi.org/10.30596/jppp.v3i2.10835" rel="noopener">doi.org/10.30596/jppp.v3i2.10835 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div data-stagger>
+          <h3 class="side-title" data-fade>Achievements</h3>
+          <ul class="side-list">
+            <li data-fade><strong>National Finalist</strong>, LIDM 2023, <span lang="id">Inovasi Teknologi Digital Pendidikan</span> division, Puspresnas. Finals at Universitas Pendidikan Indonesia, 4–6 July 2023.</li>
+            <li data-fade><strong>Registered copyright</strong> for DEAFSAPP, No. EC00202341333, DJKI (2023), co-creator.</li>
+            <li data-fade><strong>3rd place</strong>, University Logic Debate Competition, UMSU (2022).</li>
+          </ul>
+        </div>
+        <div data-stagger>
+          <h3 class="side-title" data-fade>Certificates</h3>
+          <ul class="side-list">
+            <li data-fade><strong>IBM AI Engineering</strong> Professional Certificate, Coursera, 13 courses, Oct 2026
+              <span class="link-row"><a href="https://coursera.org/verify/professional-cert/XZCLA29KI5K1" rel="noopener">Verify on Coursera</a><a href="assets/IBM%20AI%20Engineering.pdf">Certificate PDF</a></span></li>
+            <li data-fade><strong>IBM Data Science</strong> Professional Certificate, Coursera, 12 courses, Oct 2026
+              <span class="link-row"><a href="https://coursera.org/verify/professional-cert/BQ4T1C7VB8EC" rel="noopener">Verify on Coursera</a><a href="assets/IBM%20DATA%20SCIENCE.pdf">Certificate PDF</a></span></li>
+            <li data-fade><strong>Kaggle Learn</strong>: Computer Vision and Intermediate Machine Learning, Sept 2026
+              <span class="link-row"><a href="https://www.kaggle.com/learn/certification/dulkiplikurniawannn/computer-vision" rel="noopener">Computer Vision certificate</a><a href="https://www.kaggle.com/learn/certification/dulkiplikurniawannn/intermediate-machine-learning" rel="noopener">Intermediate ML certificate</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SKILLS (original design) ============================ -->
+  <section id="skills" class="skills" aria-labelledby="skills-title">
+    <div class="max-w-container mx-auto px-5 sm:px-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <p class="eyebrow">Capabilities</p>
+          <h2 id="skills-title" class="section-title" data-split-lines>Technical &amp; Design Stack</h2>
+        </div>
+        <p class="section-aside" data-fade>Algorithmic vision, human-centred design and accessible cross-platform software. “Coursework” marks skills practised in certificate labs, not yet in a shipped project.</p>
+      </div>
+
+      <div class="skills-tabs" data-tabs data-fade>
+        <div class="tab-list" role="tablist" aria-label="Skill areas" hidden>
+          <span class="tab-indicator" aria-hidden="true"></span>
+          <button role="tab" id="tab-se" aria-controls="panel-se" aria-selected="false" tabindex="-1" type="button">Software Engineering</button>
+          <button role="tab" id="tab-ui" aria-controls="panel-ui" aria-selected="false" tabindex="-1" type="button">UI/UX &amp; 3D Modeling</button>
+          <button role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="true" tabindex="0" type="button">AI &amp; Assistive Tech</button>
+          <button role="tab" id="tab-comms" aria-controls="panel-comms" aria-selected="false" tabindex="-1" type="button">Languages &amp; Comms</button>
+        </div>
+
+        <div class="skill-panels">
+          <div role="tabpanel" id="panel-se" aria-labelledby="tab-se" class="skill-panel" tabindex="0">
+            <div class="skill-panel-head"><h3><span class="dot" aria-hidden="true"></span>Software Engineering</h3><span class="skill-kicker">Core stack</span></div>
+            <ul class="skill-rows">
+              <li><span>Python</span><span>Data science, ML</span></li>
+              <li><span>Flutter &amp; Dart</span><span>Mobile apps (GetX, Rive)</span></li>
+              <li><span>JavaScript</span><span>Web front end, basic Node.js</span></li>
+              <li><span>PHP &amp; MySQL</span><span>Relational databases</span></li>
+              <li><span>Godot 4 &amp; GDScript</span><span>Game dev, 188 unit tests</span></li>
+              <li><span>Git &amp; GitHub</span><span>Version control</span></li>
+            </ul>
+          </div>
+          <div role="tabpanel" id="panel-ui" aria-labelledby="tab-ui" class="skill-panel" tabindex="0">
+            <div class="skill-panel-head"><h3><span class="dot" aria-hidden="true"></span>UI/UX &amp; 3D Modeling</h3><span class="skill-kicker">Human experience</span></div>
+            <ul class="skill-rows">
+              <li><span>Figma</span><span>Design systems, 80+ screens</span></li>
+              <li><span>User research</span><span>Pangkasin.Id, prototyping</span></li>
+              <li><span>Usability testing</span><span>Field study, 25 participants</span></li>
+              <li><span>Product docs</span><span>PRD, MoSCoW</span></li>
+              <li class="wide"><span>Blender 3D</span><span>3D modeling</span></li>
+            </ul>
+          </div>
+          <div role="tabpanel" id="panel-ai" aria-labelledby="tab-ai" class="skill-panel" tabindex="0">
+            <div class="skill-panel-head"><h3><span class="dot" aria-hidden="true"></span>AI &amp; Assistive Tech</h3><span class="skill-kicker">Vision &amp; data</span></div>
+            <ul class="skill-rows">
+              <li><span>MediaPipe</span><span>Hand &amp; pose landmarks (thesis)</span></li>
+              <li><span>PyTorch &amp; Keras</span><span>Deep learning (coursework)</span></li>
+              <li><span>Computer vision</span><span>Kaggle certificate</span></li>
+              <li><span>scikit-learn &amp; statsmodels</span><span>Forecasting project</span></li>
+              <li><span>LLMs, LangChain &amp; RAG</span><span>IBM coursework</span></li>
+              <li><span>Accessibility</span><span>WCAG-informed design</span></li>
+            </ul>
+          </div>
+          <div role="tabpanel" id="panel-comms" aria-labelledby="tab-comms" class="skill-panel" tabindex="0">
+            <div class="skill-panel-head"><h3><span class="dot" aria-hidden="true"></span>Languages &amp; Comms</h3><span class="skill-kicker">Communication</span></div>
+            <ul class="skill-rows">
+              <li><span>Indonesian</span><span>Native speaker</span></li>
+              <li><span>English</span><span>IELTS overall 5.5</span></li>
+              <li><span>Academic writing</span><span>Journal article, 2022</span></li>
+              <li><span>Public speaking</span><span>Debate 3rd place, MC</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CONTACT ============================ -->
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="max-w-container mx-auto px-5 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-14">
+      <div class="lg:col-span-5">
+        <p class="eyebrow eyebrow-dark">Get in touch</p>
+        <h2 id="contact-title" class="contact-title" data-split-lines>Speak directly</h2>
+        <p class="contact-copy" data-fade>Open to full-time roles, freelance UI/UX and app development, research collaboration, and master's programme enquiries.</p>
+        <ul class="contact-list" data-fade>
+          <li><span>Email</span><a href="mailto:dkiplikurniawan@gmail.com">dkiplikurniawan@gmail.com</a></li>
+          <li><span>WhatsApp</span><a href="https://wa.me/6282360760559" rel="noopener">+62 823-6076-0559</a></li>
+          <li><span>Profiles</span><span class="link-row"><a href="https://www.linkedin.com/in/dul-kipli-kurniawan-b82345376" rel="noopener">LinkedIn</a><a href="https://github.com/dkiplikurniawan" rel="noopener">GitHub</a></span></li>
+          <li><span>Location</span>Medan, North Sumatra, Indonesia (UTC+7)</li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-7" data-fade>
+        <div class="form-card">
+          <h3>Send a message</h3>
+          <p class="form-hint">All fields are required. If delivery can't be confirmed, you'll get a ready-to-send email instead.</p>
+          <div class="sent-panel" id="sent-panel" hidden tabindex="-1">
+            <svg class="sent-mark" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" pathLength="1"/><path d="M24 41l11 11 21-23" pathLength="1"/></svg>
+            <h3>Message sent</h3>
+            <p id="sent-text">Thank you. I usually reply within a few days.</p>
+            <button type="button" class="btn btn-white" id="send-another">Send another message</button>
+          </div>
+          <form id="inquiry-form" class="space-y-5 mt-7" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="field">
+                <label for="inquiry-name">Full name</label>
+                <input id="inquiry-name" name="name" type="text" autocomplete="name" required aria-describedby="inquiry-name-error"/>
+                <p id="inquiry-name-error" class="error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="inquiry-email">Email</label>
+                <input id="inquiry-email" name="email" type="email" autocomplete="email" required aria-describedby="inquiry-email-error"/>
+                <p id="inquiry-email-error" class="error" hidden></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="inquiry-classification">Topic</label>
+              <select id="inquiry-classification" name="classification">
+                <option value="Job or internship">Job or internship</option>
+                <option value="Freelance UI/UX or app development">Freelance UI/UX or app development</option>
+                <option value="Research collaboration">Research collaboration</option>
+                <option value="Academic or scholarship enquiry">Academic or scholarship enquiry</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inquiry-message">Message</label>
+              <textarea id="inquiry-message" name="message" rows="5" required aria-describedby="inquiry-message-error"></textarea>
+              <p id="inquiry-message-error" class="error" hidden></p>
+            </div>
+            <div class="hp-field" aria-hidden="true">
+              <label for="inquiry-website">Leave this field empty</label>
+              <input id="inquiry-website" name="website" type="text" tabindex="-1" autocomplete="off"/>
+            </div>
+            <div id="form-status" role="status" aria-live="polite"></div>
+            <button id="inquiry-submit-btn" type="submit" class="send-btn" data-state="idle">
+              <span class="send-label">Send message</span>
+              <span class="send-plane" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11.5 21 3l-6.5 18-3.2-7.3L3 11.5z"/><path d="m11.3 13.7 4.3-4.3"/></svg></span>
+              <span class="send-spinner" aria-hidden="true"></span>
+              <span class="send-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="max-w-container mx-auto px-5 sm:px-10">
+    <p class="footer-wordmark" aria-hidden="true">Dul Kipli Kurniawan</p>
+    <div class="footer-bar">
+      <p>© 2026 Dul Kipli Kurniawan, S.Kom</p>
+      <ul>
+        <li><a href="https://github.com/dkiplikurniawan" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/dul-kipli-kurniawan-b82345376" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://doi.org/10.30596/jppp.v3i2.10835" rel="noopener">Publication</a></li>
+        <li><a href="mailto:dkiplikurniawan@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
