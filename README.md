@@ -22,7 +22,7 @@
 
 I design apps and web products, and I build them too. Recent work: **ParLine**, an offline-first Flutter app whose restock orders show their range and their reasons; **K&D FLORÉ**, a live bouquet-shop website where every order ends as a ready-written WhatsApp message; and **SPROUT**, a 3D-printable walking robot that is still in design but already has an interactive 3D page.
 
-My undergraduate thesis project, **DEAFSAPP**, is a Flutter app for learning and communicating in Indonesian Sign Language (BISINDO). A student team made it with Deaf students and their teachers at SLB Melati Aisyah in Medan. I led the development, and it reached the national finals of **LIDM 2023**.
+My undergraduate thesis project, **DEAFSAPP**, is a Flutter app for learning and communicating in Indonesian Sign Language (BISINDO). A student team made it with Deaf students and their teachers at SLB Melati Aisyah in Medan. I led the development, and it reached the national finals of **LIDM 2023**. Its next step, **DEAFSAPP Vision**, is a concept for smart glasses that translate both ways between BISINDO and spoken Indonesian; its page has a two-way demo and a 3D hardware inspector.
 
 I studied Information Systems at Universitas Muhammadiyah Sumatera Utara (UMSU) and have worked across UI/UX design, Flutter development and AI application development. In 2026 I completed the **IBM AI Engineering** and **IBM Data Science** professional certificates and built a reproducible forecasting project.
 
@@ -106,6 +106,7 @@ flowchart LR
 | ★ | **DEAFSAPP** | Flutter app for BISINDO learning and communication, with gesture recognition and speech-to-text | Research prototype (thesis, 2022–2023) | [Case study](https://dkiplikurniawan.github.io/deafsapp.html) · [V1 code](https://github.com/dkiplikurniawan/DEAFSAPP-V1) |
 | ★ | **CALMQUEST: The Lost Light** | Open-world 2D cozy game for unwinding after work (Godot 4), with an explainable rule-based comfort engine, consent-gated on-device research data and 1,437 automated tests and checks | Development complete (v0.4.0); human evaluation planned | [Design case study](https://dkiplikurniawan.github.io/calmquest.html) · [Code](https://github.com/dkiplikurniawan/calmquest) · [Report (PDF)](assets/CALMQUEST_Project_Report.pdf) |
 | ◐ | **SPROUT** | Modular, 3D-printable four-legged robot (Arduino Nano, micro servos, snap-fit body), shown in an interactive Three.js page: scroll-driven forest walk and an assembly inspector with explode, X-ray, wireframe and a six-step build guide | Coming soon: in design, not built yet | [3D page](https://dkiplikurniawan.github.io/projects/sprout-robot/) |
+| ◐ | **DEAFSAPP Vision** | Concept for smart glasses that translate both ways: BISINDO signs become Indonesian speech, and speech becomes captions and a 3D signer in the lens. Interactive Three.js page with a two-way demo, a hardware inspector (explode, X-ray, ten labelled parts) and a Deaf-led research method | Concept, research stage: nothing built yet | [3D concept page](https://dkiplikurniawan.github.io/projects/deafsapp-vision/) |
 | 1.0 | **Retail Demand Forecasting & Planning Buffers** | 12-month forecasts for 110 Australian retail series (ABS, 1982–2018). ETS cut mean MASE from 1.21 to 1.06 against a seasonal-naive baseline; error-based buffers covered 82% of months against a 90% target | Completed first version | [Results](https://dkiplikurniawan.github.io/projects/retail-demand-forecasting/) · [Code](projects/retail-demand-forecasting) |
 | 2.0 | **VOLDO** *(formerly SUCARE)* | Volunteer and social-impact app: 80+ Figma screens for three roles plus an admin panel. Also a web concept for organizers (dashboard, page editor, landing page), drafted with AI support | Design in progress; web version is a concept | [Screens](https://dkiplikurniawan.github.io/#voldo) · [Web case study](https://dkiplikurniawan.github.io/voldo-organizers.html) |
 | 3.0 | **SPASI** *(formerly RUANGI·JO)* | Café-based productivity and community platform: brand identity, mobile UI and a product blueprint with MoSCoW requirements | Conceptual case study | [Portfolio](https://dkiplikurniawan.github.io/#work) |
@@ -114,15 +115,16 @@ flowchart LR
 ### Portfolio at a glance
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"pie1": "#047857", "pie2": "#B93815", "pie3": "#D97706", "pie4": "#52525B", "pie5": "#5B2A86", "pie6": "#6E8560", "pieSectionTextColor": "#FFFFFF", "pieTitleTextColor": "#8B8B94", "pieLegendTextColor": "#8B8B94", "pieStrokeColor": "#FFFFFF", "pieOuterStrokeColor": "#A1A1AA"}}}%%
+%%{init: {"theme": "base", "themeVariables": {"pie1": "#047857", "pie2": "#B93815", "pie3": "#D97706", "pie4": "#52525B", "pie5": "#5B2A86", "pie6": "#6E8560", "pie7": "#0E7490", "pieSectionTextColor": "#FFFFFF", "pieTitleTextColor": "#8B8B94", "pieLegendTextColor": "#8B8B94", "pieStrokeColor": "#FFFFFF", "pieOuterStrokeColor": "#A1A1AA"}}}%%
 pie showData
-    title Projects by focus area (9 projects)
+    title Projects by focus area (10 projects)
     "UI/UX & product design" : 4
     "Design + full-stack app + forecasting" : 1
     "AI & computer vision" : 1
     "Data science" : 1
     "Game dev & HCI research" : 1
     "Robotics & interactive 3D" : 1
+    "Accessibility hardware concept" : 1
 ```
 
 ```mermaid
@@ -212,7 +214,8 @@ This repository is the source of the portfolio site, published with GitHub Pages
 | `index.html` | Home page (hero, project index, about, ParLine, K&D FLORÉ, DEAFSAPP, CALMQUEST, VOLDO, SPROUT, work, experience, skills, contact) |
 | `parline.html` | ParLine case study |
 | `kd-flore.html` | K&D FLORÉ case study |
-| `projects/sprout-robot/` | SPROUT coming-soon page: Three.js forest walk and assembly inspector. Settings, placeholder specs and the optional Blender model switch live in `js/config.js` |
+| `projects/sprout-robot/` | SPROUT coming-soon page: Three.js forest walk in front of a real forest (the CC0 [Rainforest Trail](https://polyhaven.com/a/rainforest_trail) HDRI from Poly Haven) and an assembly inspector. Settings, placeholder specs and the optional Blender model switch live in `js/config.js` |
+| `projects/deafsapp-vision/` | DEAFSAPP Vision concept page: two-way demo (sign to voice, voice to sign), lens view with a 3D signer, hardware inspector and research method. Parts, placeholder specs and the demo conversation live in `js/config.js` |
 | `calmquest.html` | CALMQUEST interface design case study |
 | `voldo-organizers.html` | VOLDO for Organizers, web concept case study |
 | `deafsapp.html` | DEAFSAPP case study with evidence-tagged architecture and evaluation audit |
@@ -234,7 +237,7 @@ No build step to publish. The home page's Tailwind utilities are precompiled int
 npx -p tailwindcss@3 -p @tailwindcss/forms tailwindcss -i assets/tailwind.src.css -o assets/tailwind.css --minify
 ```
 
-Case-study pages use plain CSS. The SPROUT page loads Three.js 0.187.0 from jsDelivr through an import map.
+Case-study pages use plain CSS. The SPROUT and DEAFSAPP Vision pages load Three.js 0.187.0 from jsDelivr through an import map.
 
 ### Preview locally
 
@@ -258,7 +261,7 @@ git push origin main
 Layout and scroll feel are modelled on editorial sites such as Lenval Properties. The site uses the same open-source stack, loaded from jsDelivr with pinned versions:
 
 - **GSAP 3.15.0** with **ScrollTrigger** and **SplitText**: reveals, scroll-scrubbed effects, 3D phones.
-- **Three.js 0.187.0** (SPROUT page only): procedural robot model, forest scene, OrbitControls.
+- **Three.js 0.187.0** (SPROUT and DEAFSAPP Vision pages only): procedural robot and glasses models, forest scene, OrbitControls.
 - **Lenis 1.3.21**: smooth scrolling.
 
 | Effect | Markup hook | Function in `script.js` |

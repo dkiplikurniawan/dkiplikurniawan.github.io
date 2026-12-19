@@ -1,2 +1,5 @@
 .DS_Store
 node_modules/
+
+# Raw source files (large HDRI downloads); only the converted web images are published
+_source/

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEAFSAPP Vision: smart glasses that sign and speak (concept) — Dul Kipli Kurniawan</title>
+<meta name="description" content="A concept for smart glasses that translate between BISINDO sign language and spoken Indonesian in both directions: signs become a voice, speech becomes captions and a 3D signer in the lens. Interactive 3D concept and research method.">
+<link rel="canonical" href="https://dkiplikurniawan.github.io/projects/deafsapp-vision/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DEAFSAPP Vision: smart glasses that sign and speak">
+<meta property="og:description" content="A two-way BISINDO ↔ Indonesian concept for Deaf and hearing people. Watch both modes, then take the glasses apart in 3D.">
+<meta property="og:url" content="https://dkiplikurniawan.github.io/projects/deafsapp-vision/">
+<meta property="og:image" content="https://dkiplikurniawan.github.io/projects/deafsapp-vision/assets/og.jpg">
+<meta name="theme-color" content="#0A0C10">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="vision.css">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" crossorigin>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#hardware">Skip to the hardware inspector</a>
+
+<header class="topbar">
+  <a class="back" href="../../#deafsapp">← Dul Kipli Kurniawan</a>
+  <span class="topbar-status"><span class="pulse" aria-hidden="true"></span>DEAFSAPP Vision · concept</span>
+  <nav aria-label="On this page"><a href="#hero">Demo</a><a href="#hardware">Hardware</a><a href="#method">Method</a><a href="#origin">Origin</a></nav>
+</header>
+
+<main>
+  <!-- Hero: the glasses in 3D with the two-way demo -->
+  <section id="hero" class="hero" aria-labelledby="hero-title">
+    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <p class="chip"><span class="pulse" aria-hidden="true"></span>Concept · research stage</p>
+      <h1 id="hero-title">DEAFSAPP <span>Vision</span></h1>
+      <p class="hero-sub">Smart glasses for Deaf and hearing people. When the wearer signs in BISINDO, the glasses say it aloud. When someone speaks, the lens shows captions and a 3D signer.</p>
+      <div class="modes" role="group" aria-label="Demo">
+        <button type="button" data-mode-tab="sign" aria-pressed="true"><i class="dot dot-amber" aria-hidden="true"></i>Sign → Voice</button>
+        <button type="button" data-mode-tab="voice" aria-pressed="false"><i class="dot dot-cyan" aria-hidden="true"></i>Voice → Sign</button>
+        <button type="button" id="demo-pause" class="pause" aria-pressed="false"><span>Pause</span></button>
+      </div>
+    </div>
+
+    <ol id="demo-steps" class="demo-steps" aria-label="Steps of the current demo"></ol>
+
+    <div class="hud" id="hud" data-mode="sign" data-step="0">
+      <div class="hud-top">
+        <span class="hud-title">Signing camera · what the glasses keep</span>
+        <span class="hud-state" aria-live="polite"></span>
+      </div>
+      <div class="hud-body">
+        <div class="hud-visual">
+          <svg id="cam-svg" class="hud-cam" viewBox="0 0 320 240" aria-hidden="true">
+            <rect x="1" y="1" width="318" height="238" rx="14" class="cam-frame"/>
+            <path d="M18 206v16h16M302 206v16h-16" class="cam-corner"/>
+          </svg>
+          <canvas id="signer-canvas" class="hud-signer" aria-hidden="true"></canvas>
+          <p class="hud-illus">Illustrative motion, not real BISINDO</p>
+        </div>
+        <div class="hud-text">
+          <p class="hud-hint"></p>
+          <div class="hud-heard"><span class="hud-who"></span><span class="wave" aria-hidden="true"></span></div>
+          <p class="hud-caption"></p>
+          <ul class="hud-glosses" aria-label="Signs, written as glosses"></ul>
+          <p class="hud-sentence"></p>
+          <p class="hud-en"></p>
+          <div class="hud-say"><span>Spoken aloud</span><span class="wave" aria-hidden="true"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="hero-note">Nothing is built yet. The café conversation, the glosses and all motion on this page are illustrative; real signs and motion must come from Deaf signers.</p>
+  </section>
+
+  <!-- Two directions at a glance -->
+  <section id="flow" class="flow" aria-labelledby="flow-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2 id="flow-title">Two directions, one pair of glasses</h2>
+        </div>
+        <p>Both directions run at the same time, so either person can talk whenever they want. Captions always appear first, so the Deaf wearer never waits on the 3D signer alone.</p>
+      </div>
+      <div class="lanes">
+        <div class="lane lane-amber">
+          <p class="lane-name"><strong>Sign → Voice</strong><span>the Deaf wearer signs; the hearing person hears</span></p>
+          <ol>
+            <li><b>Capture</b><span>Down-tilted camera and IMU see the hands</span></li>
+            <li><b>Recognise</b><span>Body points become BISINDO glosses</span></li>
+            <li><b>Translate</b><span>Glosses become a natural sentence</span></li>
+            <li><b>Speak</b><span>Indonesian voice from the speakers</span></li>
+          </ol>
+        </div>
+        <div class="lane lane-cyan">
+          <p class="lane-name"><strong>Voice → Sign</strong><span>the hearing person speaks; the Deaf wearer reads and watches</span></p>
+          <ol>
+            <li><b>Listen</b><span>Microphone array focuses on the speaker</span></li>
+            <li><b>Transcribe</b><span>Speech becomes text; captions show at once</span></li>
+            <li><b>Translate</b><span>Text becomes BISINDO glosses with face tags</span></li>
+            <li><b>Sign</b><span>3D signer in the lens, Deaf-recorded motion</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="arch">
+        <div><p class="arch-name">Glasses</p><p>Sense, show and speak. Video becomes body points on the spot and is deleted.</p></div>
+        <span class="arch-arrow" aria-hidden="true">⇄</span>
+        <div><p class="arch-name">Phone app</p><p>Recognises, translates and makes the voice and the signer. Works offline.</p></div>
+        <span class="arch-arrow dashed" aria-hidden="true">⇄</span>
+        <div class="arch-opt"><p class="arch-name">Cloud, optional</p><p>Model updates and help with hard sentences, as text, only with consent.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hardware inspector -->
+  <section id="hardware" class="inspector" aria-labelledby="hardware-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Hardware concept</p>
+          <h2 id="hardware-title">Inside the frame</h2>
+        </div>
+        <p>Drag to turn the glasses. Explode them, switch to X-ray to see the boards and batteries, or pick one of the <span id="part-count">10</span> parts. The phone in the pocket does the heavy computing, so the frame stays light.</p>
+      </div>
+    </div>
+    <div class="insp wrap">
+      <div id="insp-stage" class="insp-stage">
+        <canvas id="insp-canvas" class="insp-canvas" aria-label="3D model of the DEAFSAPP Vision glasses. Drag to turn."></canvas>
+        <div id="insp-labels" class="insp-labels"></div>
+        <p class="insp-note">Procedural concept model · no part has been chosen yet</p>
+      </div>
+      <div id="insp-panel" class="insp-panel">
+        <div class="ctl">
+          <div class="ctl-row"><label for="explode">Explode</label><output id="explode-out" for="explode">0%</output></div>
+          <input type="range" id="explode" min="0" max="100" value="0">
+        </div>
+        <div class="ctl ctl-split">
+          <div class="seg" role="group" aria-label="View">
+            <button type="button" data-view="solid" aria-pressed="true">Solid</button>
+            <button type="button" data-view="xray" aria-pressed="false">X-ray</button>
+          </div>
+          <label class="switch"><input type="checkbox" id="labels-toggle" checked><span>Labels</span></label>
+        </div>
+        <ol id="part-list" class="part-list" aria-label="Parts"></ol>
+        <div id="part-detail" class="part-detail" aria-live="polite"><p class="detail-code">Pick a part</p><p>Each part's job, and why it sits where it does.</p></div>
+      </div>
+    </div>
+    <div class="wrap specs-wrap">
+      <p class="eyebrow">Specifications</p>
+      <dl id="specs" class="specs"></dl>
+      <p class="muted small">Every value is open until the phone prototype has been tested with Deaf users. For reference, Meta Ray-Ban Display (2025) shows a 600 × 600 pixel image over about 20° in one lens.</p>
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section id="method" class="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">From method to glasses</p>
+          <h2 id="method-title">Deaf-led, phone first, then glasses</h2>
+        </div>
+        <p>Translation is the hard part, so it is proven on a phone before money goes into hardware. Each stage starts only when Deaf partners sign off the one before.</p>
+      </div>
+
+      <ol class="stages">
+        <li><span class="stage-n">01</span><h3>Co-design</h3><p>Paid Deaf partners, starting with SLB Melati Aisyah in Medan and a Deaf organisation, pick the first everyday scenes and approve consent, data use and the signer's look.</p></li>
+        <li><span class="stage-n">02</span><h3>BISINDO data</h3><p>Public BISINDO sets are small and mostly cover the alphabet, so native signers record phrases from the glasses' view and from the front. Deaf annotators label glosses, facial grammar and the Indonesian meaning.</p></li>
+        <li><span class="stage-n">03</span><h3>Sign → Voice model</h3><p>Body landmarks per frame (MediaPipe Holistic or similar), head motion removed with the IMU, a transformer to glosses, a small language model to a sentence, then Indonesian speech.</p></li>
+        <li><span class="stage-n">04</span><h3>Voice → Sign model</h3><p>Whisper-class Indonesian speech recognition for captions, a translator to glosses with face tags, and a signer that blends motion clips recorded from Deaf signers.</p></li>
+        <li><span class="stage-n">05</span><h3>Field tests</h3><p>Deaf and hearing pairs role-play shop, café and classroom scenes. What fails goes back into the data and the models.</p></li>
+      </ol>
+
+      <div class="method-grid">
+        <div class="principles">
+          <p class="eyebrow">Principles</p>
+          <ul>
+            <li><b>Deaf-led.</b> Deaf signers design, advise and are paid.</li>
+            <li><b>A bridge, not an interpreter.</b> For everyday talk; medical, legal and emergency conversations still need a human interpreter, as the <a href="https://wasli.org/news/wfd-wasli-statement-use-signing-avatars/" rel="noopener">WFD and WASLI</a> advise.</li>
+            <li><b>Translation, not word swapping.</b> BISINDO has its own grammar.</li>
+            <li><b>Text is always there.</b> Every translation also shows as text.</li>
+            <li><b>Privacy by default.</b> No video leaves the glasses; a light shows when cameras are on.</li>
+          </ul>
+        </div>
+        <div class="targets">
+          <p class="eyebrow">How it will be judged</p>
+          <table>
+            <thead><tr><th scope="col">Measure</th><th scope="col">Proposed target</th></tr></thead>
+            <tbody>
+              <tr><td>Errands done without an interpreter</td><td>8 of 10 role-play scenes</td></tr>
+              <tr><td>Sign recognition, new signers</td><td>Beat the first DEAFSAPP's 76.1%</td></tr>
+              <tr><td>3D signer understood by Deaf viewers</td><td>Within 10 points of a human signer video</td></tr>
+              <tr><td>Speed after a turn ends</td><td>Captions &lt; 0.5 s; voice and signer &lt; 1.5 s</td></tr>
+              <tr><td>Usability and comfort</td><td>SUS 70+; 60 minutes of wear</td></tr>
+            </tbody>
+          </table>
+          <p class="muted small">Targets are first proposals, to be set with the Deaf partners.</p>
+        </div>
+      </div>
+
+      <div class="roadmap">
+        <p class="eyebrow">Roadmap</p>
+        <ol>
+          <li class="is-next"><span class="ph">Phase 1 · first</span><b>Phone prototype</b><span>Both directions on a phone on a stand; three everyday scenes</span><em>Gate: Deaf testers understand the signer; recognition beats 76.1%</em></li>
+          <li><span class="ph">Phase 2</span><b>Display glasses</b><span>Off-the-shelf display glasses for captions and signer, plus a clip camera</span><em>Gate: 8 of 10 scenes completed</em></li>
+          <li><span class="ph">Phase 3</span><b>Custom frame</b><span>Down-tilted and inward cameras, speakers; pilot at partner schools</span><em>Gate: 60 minutes of comfortable wear; SUS 70+</em></li>
+          <li><span class="ph">Phase 4</span><b>Wider rollout</b><span>More regions and scenes with local Deaf partners and funders</span></li>
+        </ol>
+      </div>
+
+      <div class="related">
+        <p class="eyebrow">Builds on</p>
+        <ul>
+          <li><a href="https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/" rel="noopener">Google SL2T</a> — sign-to-text on Pixel 11; ASL to English at launch, only body landmarks leave the phone.</li>
+          <li><a href="https://pure.psu.edu/en/publications/signglass-first-person-view-comprehensive-and-generalizable-asl-t/" rel="noopener">SignGlass (UIST 2025)</a> — three cameras on glasses capture hands and face for ASL.</li>
+          <li><a href="https://www.scientificamerican.com/article/new-glasses-can-transcribe-speech-in-real-time/" rel="noopener">Captioning glasses</a> such as XRAI Glass and TranscribeGlass — speech to text, one direction.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Origin -->
+  <section id="origin" class="origin" aria-labelledby="origin-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Where it comes from</p>
+          <h2 id="origin-title">DEAFSAPP, 2022–2023</h2>
+        </div>
+        <p>A Flutter app for BISINDO built with Deaf students and their teachers at SLB Melati Aisyah, Medan, as an undergraduate thesis. It ran on a phone, which needs a hand to hold it, while BISINDO uses both hands. Glasses free them.</p>
+      </div>
+      <dl class="origin-stats">
+        <div><dt>76.1%</dt><dd>Reported recognition accuracy, 26 dynamic signs</dd></div>
+        <div><dt>17 + 8</dt><dd>Students and teachers in the field test</dd></div>
+        <div><dt>Finalist</dt><dd>LIDM 2023, national level</dd></div>
+      </dl>
+      <p class="origin-links"><a class="btn" href="../../deafsapp.html">Read the DEAFSAPP case study ↗</a><a class="btn btn-ghost" href="https://github.com/dkiplikurniawan/DEAFSAPP-V1" rel="noopener">V1 source on GitHub</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>Dul Kipli Kurniawan · Medan, Indonesia</span>
+    <span><a href="../../#deafsapp">Portfolio</a> <a href="../sprout-robot/">SPROUT</a> <a href="../../parline.html">ParLine</a> <a href="https://github.com/dkiplikurniawan">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

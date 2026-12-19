@@ -1,6 +1,6 @@
 // Experience 1: SPROUT walks along a mossy branch while the page scrolls.
 import * as THREE from 'three';
-import { PALETTE, CAPTIONS } from './config.js';
+import { PALETTE, CAPTIONS, FOREST_BACKDROP } from './config.js';
 import { buildSprout, applyGait, idle } from './sproutModel.js';
 import { createRenderer, addEnvironment, fitToCanvas, dotTexture, clamp01, damp } from './stage.js';
 
@@ -60,19 +60,110 @@ function leafBlade(length, width) {
 }
 
 function shaftTexture() {
+  // Soft on all sides: bright along the middle of the beam, fading to nothing at its edges and ends.
   const c = document.createElement('canvas');
-  c.width = 4;
+  c.width = 64;
   c.height = 128;
   const g = c.getContext('2d');
-  const grd = g.createLinearGradient(0, 0, 0, 128);
-  grd.addColorStop(0, 'rgba(255,214,140,0)');
-  grd.addColorStop(0.35, 'rgba(255,214,140,0.9)');
-  grd.addColorStop(1, 'rgba(255,214,140,0)');
-  g.fillStyle = grd;
-  g.fillRect(0, 0, 4, 128);
+  const img = g.createImageData(64, 128);
+  for (let y = 0; y < 128; y++) {
+    const v = y / 127;
+    const along = Math.max(0, Math.sin(Math.PI * v)) ** 1.5;
+    for (let x = 0; x < 64; x++) {
+      const u = (x - 31.5) / 31.5;
+      const a = Math.exp(-u * u * 4.5) * along;
+      const i = (y * 64 + x) * 4;
+      img.data[i] = 255; img.data[i + 1] = 222; img.data[i + 2] = 160; img.data[i + 3] = Math.round(a * 255);
+    }
+  }
+  g.putImageData(img, 0, 0);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
+}
+
+// ---------------------------------------------------------------- real forest backdrop
+// The photo is drawn on a sphere around the camera, untouched by tone mapping and fog, so it
+// looks like the photo. A small copy of it lights the scene, and the 3D sun comes from the
+// same direction as the sun in the photo.
+function createSky(renderer, scene, isSmall, onChange) {
+  const yaw = THREE.MathUtils.degToRad(FOREST_BACKDROP.yaw);
+  const [sx, sy, sz] = FOREST_BACKDROP.sun;
+  const sunDir = new THREE.Vector3(sx * Math.cos(yaw) - sz * Math.sin(yaw), sy, sx * Math.sin(yaw) + sz * Math.cos(yaw)).normalize();
+  const material = new THREE.ShaderMaterial({
+    uniforms: { map: { value: null }, yaw: { value: yaw }, sunDir: { value: sunDir } },
+    vertexShader: 'varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform sampler2D map; uniform float yaw; uniform vec3 sunDir; varying vec3 vDir;
+      void main() {
+        vec3 w = normalize(vDir);
+        float c = cos(yaw), s = sin(yaw);
+        vec3 d = vec3(c * w.x + s * w.z, w.y, -s * w.x + c * w.z);
+        vec2 uv = vec2(atan(d.z, d.x) * 0.15915494 + 0.5, asin(clamp(d.y, -1.0, 1.0)) * 0.31830989 + 0.5);
+        vec3 col = texture2D(map, uv).rgb;
+        // Warm veil around the sun, like light scattering in the canopy and the lens.
+        float a = max(dot(w, sunDir), 0.0);
+        col += vec3(1.0, 0.84, 0.58) * (pow(a, 40.0) * 0.55 + pow(a, 6.0) * 0.16);
+        gl_FragColor = vec4(col, 1.0);
+        #include <colorspace_fragment>
+      }`,
+    side: THREE.BackSide, depthWrite: false, depthTest: false, toneMapped: false, fog: false,
+  });
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(90, 64, 32), material);
+  mesh.renderOrder = -10;
+  mesh.frustumCulled = false;
+  mesh.visible = false;
+  scene.add(mesh);
+
+  const loader = new THREE.TextureLoader();
+  let current = null;
+  let envTarget = null;
+  const show = (tex) => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.generateMipmaps = false;
+    tex.minFilter = THREE.LinearFilter;
+    tex.wrapS = THREE.RepeatWrapping;
+    if (current) current.dispose();
+    current = tex;
+    material.uniforms.map.value = tex;
+    mesh.visible = true;
+    scene.background = null;
+    onChange();
+  };
+  const saveData = navigator.connection && navigator.connection.saveData;
+  const bigScreen = Math.max(screen.width, screen.height) * Math.min(window.devicePixelRatio || 1, 2) > 1800;
+  loader.load(FOREST_BACKDROP.small, (tex) => {
+    show(tex);
+    if (!isSmall && bigScreen && !saveData) loader.load(FOREST_BACKDROP.large, show);
+  });
+  loader.load(FOREST_BACKDROP.env, (tex) => {
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    envTarget = pmrem.fromEquirectangular(tex);
+    pmrem.dispose();
+    tex.dispose();
+    scene.environment = envTarget.texture;
+    scene.environmentRotation.set(0, -yaw, 0);
+    scene.environmentIntensity = 0.45;
+    onChange();
+  });
+
+  return {
+    sunDir,
+    follow(camera) { mesh.position.copy(camera.position); },
+    dispose() { if (current) current.dispose(); if (envTarget) envTarget.dispose(); mesh.geometry.dispose(); material.dispose(); },
+  };
+}
+
+// Turn a long light-shaft plane so it runs along `axis` and faces the camera.
+const _basis = new THREE.Matrix4();
+const _x = new THREE.Vector3();
+const _z = new THREE.Vector3();
+function faceAlong(mesh, axis, eye) {
+  _z.subVectors(eye, mesh.position);
+  _x.crossVectors(axis, _z).normalize();
+  _z.crossVectors(_x, axis).normalize();
+  mesh.quaternion.setFromRotationMatrix(_basis.makeBasis(_x, axis, _z));
 }
 
 export function createForest({ canvas, section, captionsEl, progressEl, reducedMotion }) {
@@ -83,11 +174,13 @@ export function createForest({ canvas, section, captionsEl, progressEl, reducedM
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(PALETTE.forest);
-  scene.fog = new THREE.FogExp2(PALETTE.fog, 0.055);
-  addEnvironment(renderer, scene, 0.25);
+  scene.fog = new THREE.FogExp2(PALETTE.haze, 0.028);
+  addEnvironment(renderer, scene, 0.35);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 140);
   const disposables = [];
   const rand = rng(20261219);
+  const sky = createSky(renderer, scene, isSmall, () => { state.dirty = true; });
+  disposables.push(sky);
 
   // ---------------------------------------------------------------- branch
   const top = new THREE.CatmullRomCurve3([
@@ -126,16 +219,6 @@ export function createForest({ canvas, section, captionsEl, progressEl, reducedM
   branch.receiveShadow = true;
   scene.add(branch);
 
-  // A trunk at the start of the branch and a second branch for depth.
-  const trunkMat = new THREE.MeshStandardMaterial({ color: '#2B2219', roughness: 1 });
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.4, 50, 24), trunkMat);
-  trunk.position.set(-23, 8, 11);
-  scene.add(trunk);
-  const twig = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-14, 9, -14), new THREE.Vector3(-2, 6.5, -10), new THREE.Vector3(9, 7.5, -12), new THREE.Vector3(20, 10, -16),
-  ]), 80, 0.7, 12, false), trunkMat);
-  scene.add(twig);
-
   // Moss tufts on the branch, instanced.
   const frameAt = (u, lateral) => {
     const p = center.getPointAt(u);
@@ -168,40 +251,6 @@ export function createForest({ canvas, section, captionsEl, progressEl, reducedM
     tuft.receiveShadow = true;
     tuft.castShadow = false;
     scene.add(tuft);
-  }
-
-  // ---------------------------------------------------------------- forest backdrop
-  {
-    const n = isSmall ? 50 : 90;
-    const trees = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.55, 0.85, 46, 10, 1, true), new THREE.MeshStandardMaterial({ color: '#1E1812', roughness: 1 }), n);
-    const m = new THREE.Matrix4();
-    const q = new THREE.Quaternion();
-    let placed = 0;
-    const probe = top.getSpacedPoints(40);
-    while (placed < n) {
-      const x = -40 + rand() * 80;
-      const z = -55 + rand() * 75;
-      const near = probe.reduce((d, p) => Math.min(d, Math.hypot(p.x - x, p.z - z)), Infinity);
-      if (near < 5 || (z > -1 && near < 14)) continue;
-      const sc = 0.7 + rand() * 1.8;
-      q.setFromEuler(new THREE.Euler((rand() - 0.5) * 0.06, rand() * 6, (rand() - 0.5) * 0.06));
-      m.compose(new THREE.Vector3(x, 12, z), q, new THREE.Vector3(sc, 1, sc));
-      trees.setMatrixAt(placed++, m);
-    }
-    scene.add(trees);
-
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), new THREE.MeshStandardMaterial({ color: '#141C10', roughness: 1 }));
-    ground.rotation.x = -Math.PI / 2;
-    ground.position.y = -9;
-    scene.add(ground);
-
-    const mounds = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 2), new THREE.MeshStandardMaterial({ color: '#33461F', roughness: 1, flatShading: true }), 40);
-    for (let i = 0; i < 40; i++) {
-      const sc = 1.5 + rand() * 4;
-      m.compose(new THREE.Vector3(-40 + rand() * 80, -9, -40 + rand() * 50), q.identity(), new THREE.Vector3(sc * 1.4, sc * 0.6, sc));
-      mounds.setMatrixAt(i, m);
-    }
-    scene.add(mounds);
   }
 
   // Fern and leaf clusters that sway: some on the branch, some hanging into the frame.
@@ -254,16 +303,17 @@ export function createForest({ canvas, section, captionsEl, progressEl, reducedM
     }
   }
 
-  // Warm light shafts.
+  // Warm light shafts, slanted along the sun in the photo and turned to face the camera.
+  const shafts = [];
   {
     const tex = shaftTexture();
     disposables.push(tex);
-    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.09, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide });
-    [[-7, -6], [-1, -8], [5, -9], [11, -12], [-3, -3]].forEach(([x, z], i) => {
-      const shaft = new THREE.Mesh(new THREE.PlaneGeometry(2.2 + i * 0.4, 34), mat);
-      shaft.position.set(x, 6, z);
-      shaft.rotation.set(0, 0.35, -0.42);
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide });
+    [[-7, -6], [-1, -8], [5, -9], [11, -12], [-3, -3], [2, 4]].forEach(([x, z], i) => {
+      const shaft = new THREE.Mesh(new THREE.PlaneGeometry(3 + i * 0.6, 40), mat);
+      shaft.position.set(x, 4, z);
       scene.add(shaft);
+      shafts.push(shaft);
     });
   }
 
@@ -279,17 +329,17 @@ export function createForest({ canvas, section, captionsEl, progressEl, reducedM
   scene.add(dust);
 
   // ---------------------------------------------------------------- light
-  scene.add(new THREE.HemisphereLight('#FFE9C4', PALETTE.fog, 0.85));
-  const sun = new THREE.DirectionalLight('#FFD08A', 3.2);
+  scene.add(new THREE.HemisphereLight('#EEF3DC', '#4A5531', 0.35));
+  const sun = new THREE.DirectionalLight('#FFE4BA', 3.9);
   sun.castShadow = true;
   sun.shadow.mapSize.set(isSmall ? 1024 : 2048, isSmall ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -3.5, right: 3.5, top: 3.5, bottom: -3.5, near: 0.5, far: 30 });
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.02;
   scene.add(sun, sun.target);
-  const rim = new THREE.DirectionalLight('#A8E0B8', 1.5);
-  rim.position.set(4, 5, -10);
-  scene.add(rim);
+  // Soft fill from the camera's side so SPROUT's face is not lost against the backlight.
+  const fill = new THREE.DirectionalLight('#D8E6F2', 0.45);
+  scene.add(fill, fill.target);
 
   // ---------------------------------------------------------------- SPROUT
   let robot = buildSprout();
@@ -352,8 +402,12 @@ export function createForest({ canvas, section, captionsEl, progressEl, reducedM
     camera.position.copy(camPos);
     camera.lookAt(camLook);
 
-    sun.position.copy(robot.position).add(new THREE.Vector3(-5, 9, 4));
+    sun.position.copy(robot.position).addScaledVector(sky.sunDir, 12);
     sun.target.position.copy(robot.position);
+    fill.position.copy(camPos).addScaledVector(tmp.up, 3);
+    fill.target.position.copy(robot.position);
+    shafts.forEach((m) => faceAlong(m, sky.sunDir, camera.position));
+    sky.follow(camera);
   }
 
   function animateWorld(dt, t) {

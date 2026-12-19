@@ -11,11 +11,25 @@ export const PALETTE = {
   lensCore: '#F4C2D7',     // warm golden-pink inner glow
   forest: '#0E1510',
   fog: '#1A261B',
+  haze: '#8E9873',        // daylight haze that matches the forest photo
   ui: '#EDF1EB',
   muted: '#9BA898',
   pcb: '#0F4C5C',
   bark: '#3A2E23',
   moss: '#5F7A3A',
+};
+
+// The real forest behind the walk: the "Rainforest Trail" HDRI from Poly Haven (CC0),
+// photographed by Dimitrios Savva and processed by Jarod Guest, tone-mapped to WebP.
+// The page loads `small` first and swaps in `large` on big screens. `env` lights the scene.
+// `yaw` turns the photo around SPROUT (degrees); `sun` is where the sun sits in the photo,
+// so the 3D sunlight and shadows come from the same side as the light in the picture.
+export const FOREST_BACKDROP = {
+  small: 'assets/forest/rainforest-trail-2k.webp',
+  large: 'assets/forest/rainforest-trail-4k.webp',
+  env: 'assets/forest/rainforest-trail-env.webp',
+  yaw: -20,
+  sun: [0.603, 0.62, 0.501],
 };
 
 // Physical specifications. None of these are measured yet: SPROUT has not been printed.

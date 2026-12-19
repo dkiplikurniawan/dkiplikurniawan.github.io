@@ -654,6 +654,7 @@ img { max-width: 100%; }
   .pi-grid > .pi-a { grid-column: span 7; }
   .pi-grid > .pi-b { grid-column: span 5; }
   .pi-grid > .pi-c { grid-column: span 6; }
+  .pi-grid > .pi-d { grid-column: span 4; }
 }
 .pi-card { position: relative; display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: #fff; border: 1px solid var(--hair-light); transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out); }
 .pi-card:hover { transform: translateY(-4px); box-shadow: 0 28px 60px -28px rgba(0, 0, 0, .28); }
@@ -680,6 +681,8 @@ img { max-width: 100%; }
 .pi-dark h3 { color: #fff; }
 .pi-dark p, .pi-dark .pi-status { color: #B8C2B5; }
 .pi-dark .pi-card .pi-stack, .pi-dark .pi-stack { color: #8B968A; }
+.pi-vision { background: #0A0C10; }
+.pi-vision .pi-media { background: #0A0C10; }
 .pi-kd { background: #26080F; border-color: rgba(255, 255, 255, .06); }
 .pi-kd h3 { color: #fff; }
 .pi-kd p, .pi-kd .pi-status, .pi-kd .pi-nums { color: #EAD3D8; }
@@ -762,3 +765,15 @@ img { max-width: 100%; }
 .sp-media img { display: block; width: 100%; height: auto; transition: transform 1.2s var(--ease-out); }
 .sp-media:hover img { transform: scale(1.03); }
 .sp-media-tag { position: absolute; left: 1rem; bottom: 1rem; padding: .3rem .7rem; border-radius: 8px; background: rgba(14, 21, 16, .72); font: 500 11px "Outfit", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #C5CEC2; }
+
+/* DEAFSAPP: the link to the next step, DEAFSAPP Vision */
+.ds-next { margin-top: 3rem; display: grid; grid-template-columns: minmax(0, 1fr); border-radius: 24px; overflow: hidden; background: #0A0C10; color: #EEF1F6; text-decoration: none; border: 1px solid rgba(255, 255, 255, .06); transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out); }
+.ds-next:hover { transform: translateY(-3px); box-shadow: 0 28px 60px -28px rgba(0, 0, 0, .4); }
+.ds-next:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.ds-next img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
+.ds-next-body { display: flex; flex-direction: column; gap: .7rem; padding: 1.6rem 1.75rem 1.8rem; }
+.ds-next-kicker { font: 500 12px "Outfit", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #5CE1E6; }
+.ds-next-title { font: 400 clamp(1.6rem, 2.8vw, 2.4rem)/1.08 "Outfit", sans-serif; letter-spacing: -.03em; }
+.ds-next-text { font-size: 15px; line-height: 1.6; color: #B7BECA; max-width: 46ch; }
+.ds-next-cta { margin-top: auto; font: 600 15px "Outfit", sans-serif; color: #fff; }
+@media (min-width: 900px) { .ds-next { grid-template-columns: 1.15fr 1fr; align-items: stretch; } .ds-next-body { justify-content: center; padding: 2rem 2.4rem; } }
