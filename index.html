@@ -39,6 +39,15 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.21/dist/lenis.min.js" defer></script>
   <script src="script.js" defer></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="assets/vision-showcase.js"></script>
 </head>
 <body class="bg-surface font-body text-charcoal antialiased min-h-screen flex flex-col overflow-x-hidden">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -345,7 +354,7 @@
     </div>
   </section>
 
-  <section id="deafsapp" class="ds" aria-labelledby="deafsapp-title">
+  <section id="deafsapp" class="ds ds-has-vision" aria-labelledby="deafsapp-title">
     <div class="max-w-container mx-auto px-5 sm:px-10">
       <div class="ds-head">
         <div>
@@ -445,17 +454,75 @@
         <a class="btn btn-dark btn-lg" href="deafsapp.html">Read the full case study <span class="btn-arrow" aria-hidden="true">↗</span></a>
         <a class="btn btn-light btn-lg" href="https://github.com/dkiplikurniawan/DEAFSAPP-V1" rel="noopener">V1 source on GitHub</a>
       </div>
-
-      <a class="ds-next" href="projects/deafsapp-vision/" data-fade>
-        <img src="projects/deafsapp-vision/assets/vision-card-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
-        <span class="ds-next-body">
-          <span class="ds-next-kicker">Next · concept</span>
-          <span class="ds-next-title">DEAFSAPP Vision: smart glasses that sign and speak</span>
-          <span class="ds-next-text">The phone needed a hand to hold it, and BISINDO uses both. The next step moves DEAFSAPP onto glasses that work in both directions. Watch both modes and take the glasses apart in 3D.</span>
-          <span class="ds-next-cta">See the concept <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
     </div>
+
+    <!-- DEAFSAPP Vision: a pinned 3D product reveal. The only 3D on this page. -->
+    <div class="dsv-intro max-w-container mx-auto px-5 sm:px-10">
+      <p class="eyebrow">What comes next</p>
+      <p class="dsv-intro-line">The phone needed a hand to hold it, and BISINDO uses both. So the next step moves DEAFSAPP onto glasses.</p>
+    </div>
+    <div id="dsv" class="dsv" aria-labelledby="dsv-title">
+      <div class="dsv-track">
+        <div class="dsv-stage">
+          <img class="dsv-fallback" src="projects/deafsapp-vision/assets/vision-card.webp" width="1200" height="675" loading="lazy" decoding="async" alt="3D concept render of DEAFSAPP Vision: black smart glasses with a camera in the bridge and a caption display glowing in the right lens.">
+          <canvas class="dsv-canvas" aria-hidden="true"></canvas>
+          <div class="dsv-callouts" aria-hidden="true"><svg preserveAspectRatio="none"></svg></div>
+          <div class="dsv-hud" aria-hidden="true">
+            <span class="dsv-corner tl"></span><span class="dsv-corner tr"></span><span class="dsv-corner bl"></span><span class="dsv-corner br"></span>
+            <span class="dsv-hud-top"><b>DEAFSAPP // VISION</b><i>Concept · research stage</i></span>
+            <span class="dsv-readout">AZ 000°  EL 00°  EXP 0%</span>
+            <span class="dsv-scan"></span>
+          </div>
+          <ol class="dsv-ticks" aria-hidden="true">
+            <li class="dsv-tick"><span>00</span>Reveal</li>
+            <li class="dsv-tick"><span>01</span>Sign → Voice</li>
+            <li class="dsv-tick"><span>02</span>Voice → Sign</li>
+            <li class="dsv-tick"><span>03</span>Inside</li>
+            <li class="dsv-tick"><span>04</span>Next</li>
+          </ol>
+          <span class="dsv-bar" aria-hidden="true"><i></i></span>
+
+          <div class="dsv-chapters">
+            <div class="dsv-ch" data-ch="0">
+              <p class="dsv-tag">Next · concept</p>
+              <h3 id="dsv-title" class="dsv-title">DEAFSAPP <span>Vision</span></h3>
+              <p class="dsv-text">Smart glasses that sign and speak. A Deaf person signs in BISINDO and the glasses say it aloud; someone speaks and the lens shows captions and a 3D signer.</p>
+              <p class="dsv-scroll">Scroll to take them apart</p>
+            </div>
+            <div class="dsv-ch" data-ch="1">
+              <p class="dsv-tag tag-amber">01 · Sign → Voice</p>
+              <h4 class="dsv-h">Hands in.<br>Voice out.</h4>
+              <ul class="dsv-specs">
+                <li><b>30°</b>Signing camera aimed down at the hands</li>
+                <li><b>21</b>Points per hand; the video is deleted on the glasses</li>
+                <li><b>2</b>Open-ear speakers say the sentence aloud</li>
+              </ul>
+            </div>
+            <div class="dsv-ch" data-ch="2">
+              <p class="dsv-tag">02 · Voice → Sign</p>
+              <h4 class="dsv-h">Speech in.<br>Signs out.</h4>
+              <ul class="dsv-specs">
+                <li><b>&lt;0.5 s</b>Target for captions after someone speaks</li>
+                <li><b>1</b>Waveguide in the right lens for captions and the signer</li>
+                <li><b>100%</b>Signer motion recorded from Deaf signers</li>
+              </ul>
+            </div>
+            <div class="dsv-ch" data-ch="3">
+              <p class="dsv-tag">03 · Inside</p>
+              <h4 class="dsv-h">Built like today's<br>display glasses.</h4>
+              <p class="dsv-text">Main board in the right temple, battery in the left, a projector feeding a waveguide, and a flexible cable through each hinge.</p>
+            </div>
+            <div class="dsv-ch" data-ch="4">
+              <p class="dsv-tag">04 · Next</p>
+              <h4 class="dsv-h">Phone first.<br>Glasses next.</h4>
+              <p class="dsv-text">Concept stage: nothing is built yet. Each phase starts only when Deaf testers pass the one before.</p>
+              <p class="dsv-ctas"><a class="dsv-btn" href="projects/deafsapp-vision/">Explore the concept <span aria-hidden="true">↗</span></a><a class="dsv-btn dsv-btn-ghost" href="projects/deafsapp-vision/#build">How it's built <span aria-hidden="true">→</span></a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </section>
 
   <!-- ============================ CALMQUEST (Paragon-style: sticky headline, polaroids scroll over it) ============================ -->

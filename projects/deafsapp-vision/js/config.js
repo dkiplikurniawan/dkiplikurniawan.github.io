@@ -2,7 +2,7 @@
 
 export const PALETTE = {
   ink: '#0A0C10',
-  frame: '#1D2128',        // matte charcoal acetate
+  frame: '#15171B',        // black acetate
   frameEdge: '#2C323B',
   metal: '#8A929E',
   glass: '#0B0E13',
@@ -17,16 +17,17 @@ export const PALETTE = {
 // The parts shown in the 3D inspector. `code` is the label tag; `key` matches the model.
 // Nothing here has been chosen or built yet, so the page says "concept" everywhere.
 export const PARTS = [
-  { key: 'signCam', code: 'GV-01', name: 'Signing camera', role: 'Centre bridge, tilted down so both hands stay in view in the signing space.' },
-  { key: 'innerCams', code: 'GV-02', name: 'Inward cameras (option)', role: 'Catch the mouth, cheeks and eyebrows, which carry grammar in BISINDO.' },
+  { key: 'signCam', code: 'GV-01', name: 'Signing camera', role: 'Centre of the bridge, aimed about 30° down so both hands stay in view in the signing space.' },
+  { key: 'innerCams', code: 'GV-02', name: 'Inward cameras (option)', role: 'Behind the bridge. Catch the mouth, cheeks and eyebrows, which carry grammar in BISINDO.' },
   { key: 'led', code: 'GV-03', name: 'Privacy light', role: 'On whenever a camera is on, so people nearby can see it.' },
-  { key: 'waveguide', code: 'GV-04', name: 'Waveguide display', role: 'Right lens. Shows captions and the 3D signer over the real world.' },
-  { key: 'projector', code: 'GV-05', name: 'Display engine', role: 'A tiny projector in the hinge that feeds light into the waveguide.' },
-  { key: 'mics', code: 'GV-06', name: 'Microphone array', role: 'Three on each temple. Focuses on the person in front and ignores the room.' },
-  { key: 'speakers', code: 'GV-07', name: 'Open-ear speakers', role: 'Speak the translated voice aloud for the hearing person.' },
-  { key: 'board', code: 'GV-08', name: 'Board and IMU', role: 'Turns video into body points on the spot, removes head motion, links to the phone.' },
-  { key: 'battery', code: 'GV-09', name: 'Batteries', role: 'One cell in each temple, behind the ear, to balance the weight.' },
-  { key: 'frame', code: 'GV-10', name: 'Frame and hinges', role: 'Holds everything; the temples carry the electronics.' },
+  { key: 'waveguide', code: 'GV-04', name: 'Waveguide display', role: 'A glass plate inside the right lens. Partial mirrors send the projected image to the eye: captions and the 3D signer.' },
+  { key: 'projector', code: 'GV-05', name: 'Display engine', role: 'In the right end piece: LED light, an LCoS or microLED panel, a beam splitter and a fold mirror that feed the waveguide.' },
+  { key: 'mics', code: 'GV-06', name: 'Microphone array', role: 'Ports under the bridge and along both temples. Together they focus on the person in front.' },
+  { key: 'speakers', code: 'GV-07', name: 'Open-ear speakers', role: 'Under each temple, in front of the ear. They say the translated voice aloud.' },
+  { key: 'board', code: 'GV-08', name: 'Main board', role: 'Right temple: processor under a shield can, memory, Wi-Fi and Bluetooth, power management and the IMU.' },
+  { key: 'battery', code: 'GV-09', name: 'Battery', role: 'Left temple: a lithium-polymer pouch cell with its charger and fuel gauge, balancing the board on the other side.' },
+  { key: 'flex', code: 'GV-10', name: 'Flex through the hinge', role: 'A flexible printed cable loops through each hinge, linking the front (camera, display, mics) to the temples.' },
+  { key: 'frame', code: 'GV-11', name: 'Front and temples', role: 'One moulded front that curves with the face, and temples that carry the electronics.' },
 ];
 
 // Physical specifications. None are chosen yet: `null` is shown as "To be chosen".

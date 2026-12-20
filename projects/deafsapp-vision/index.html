@@ -34,7 +34,7 @@
 <header class="topbar">
   <a class="back" href="../../#deafsapp">← Dul Kipli Kurniawan</a>
   <span class="topbar-status"><span class="pulse" aria-hidden="true"></span>DEAFSAPP Vision · concept</span>
-  <nav aria-label="On this page"><a href="#hero">Demo</a><a href="#hardware">Hardware</a><a href="#method">Method</a><a href="#origin">Origin</a></nav>
+  <nav aria-label="On this page"><a href="#hero">Demo</a><a href="#hardware">Hardware</a><a href="#build">Build</a><a href="#method">Method</a><a href="#origin">Origin</a></nav>
 </header>
 
 <main>
@@ -160,6 +160,85 @@
       <p class="eyebrow">Specifications</p>
       <dl id="specs" class="specs"></dl>
       <p class="muted small">Every value is open until the phone prototype has been tested with Deaf users. For reference, Meta Ray-Ban Display (2025) shows a 600 × 600 pixel image over about 20° in one lens.</p>
+    </div>
+  </section>
+
+
+  <!-- How it would be built -->
+  <section id="build" class="build" aria-labelledby="build-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Build method</p>
+          <h2 id="build-title">How it would be built</h2>
+        </div>
+        <p>Each prototype reuses parts that already exist, so the effort goes into BISINDO translation, not into inventing hardware. The custom frame comes last and copies how display glasses are built today.</p>
+      </div>
+
+      <ol class="builds">
+        <li>
+          <p class="build-k">Build 1 · Phase 1</p>
+          <h3>Phone rig</h3>
+          <p>A phone on a stand at chest height films the signer. MediaPipe Holistic gives body points, the sign model and translator run on the phone, and a Three.js signer plays on screen.</p>
+          <p class="build-cost">Hardware: a phone and a stand</p>
+        </li>
+        <li>
+          <p class="build-k">Build 2 · Phase 2</p>
+          <h3>Clip-on rig on display glasses</h3>
+          <p>Off-the-shelf waveguide glasses show captions and the signer. A thumb-sized camera and microphone board sits in a 3D-printed clip on the bridge, angled down at the hands, and streams to the phone, which keeps only the body points.</p>
+          <p class="build-cost">Hardware: Vuzix Z100, Seeed XIAO ESP32-S3 Sense, printed clip</p>
+        </li>
+        <li class="is-final">
+          <p class="build-k">Build 3 · Phase 3</p>
+          <h3>Custom frame</h3>
+          <p>The layout of today's display glasses: main board in one temple, battery in the other, an LCoS projector feeding a waveguide in the right lens, and a flexible cable through each hinge.</p>
+          <p class="build-cost">Hardware: custom rigid-flex board, moulded frame</p>
+        </li>
+      </ol>
+
+      <div class="bom">
+        <div class="bom-head">
+          <p class="eyebrow">Build 2 parts</p>
+          <p class="muted small">Example parts that exist today. Final choices wait for the phone prototype's results.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Part</th><th scope="col">Job</th><th scope="col">Example</th><th scope="col">Why this one</th></tr></thead>
+            <tbody>
+              <tr><td>Display glasses</td><td>Captions and a simple signer</td><td><a href="https://www.vuzix.com/products/z100-smart-glasses" rel="noopener">Vuzix Z100</a></td><td>Right-eye microLED waveguide, 640 × 480 green, 30° field of view; SDKs for Android and iOS</td></tr>
+              <tr><td>Camera and microphone</td><td>Sees the hands in the signing space</td><td><a href="https://wiki.seeedstudio.com/xiao_esp32s3_getting_started" rel="noopener">Seeed XIAO ESP32-S3 Sense</a></td><td>Thumb-sized board with a camera, a digital microphone, Wi-Fi, Bluetooth and battery charging</td></tr>
+              <tr><td>Clip housing</td><td>Holds the camera on the bridge, angled down</td><td>SLA resin print</td><td>Fast to reprint while the angle is tuned with Deaf testers</td></tr>
+              <tr><td>Battery</td><td>Powers the clip</td><td>Small 3.7 V LiPo cell</td><td>Size set after the power test</td></tr>
+              <tr><td>Phone</td><td>Runs the models, the voice and the app</td><td>Mid-range Android phone</td><td>Works offline; nothing leaves the phone</td></tr>
+              <tr><td>Speaker</td><td>Says the translation aloud</td><td>Phone speaker or a Bluetooth open-ear speaker</td><td>No custom audio needed yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">An all-in-one option for the sign-to-voice side: <a href="https://www.engadget.com/wearables/mentras-first-smart-glasses-are-open-source-and-come-with-their-own-app-store-150021126.html" rel="noopener">Mentra Live</a>, camera glasses with an open-source OS and SDK. MentraOS also runs on Vuzix Z100.</p>
+      </div>
+
+      <div class="build-grid">
+        <div class="steps-card">
+          <p class="eyebrow">Fabrication steps</p>
+          <ol class="fab">
+            <li><b>Measure.</b> Head width, pupil distance and temple length from Deaf partners, with consent.</li>
+            <li><b>Model and print.</b> Frame and clip in CAD; resin prints to check fit and the camera angle.</li>
+            <li><b>Bench electronics.</b> Dev boards first; measure power draw and heat before shrinking anything.</li>
+            <li><b>Rigid-flex board.</b> One board per temple, joined by a flexible cable routed through a hollow hinge.</li>
+            <li><b>Wearable prints.</b> Nylon frames for real-world tests, then a moulded frame.</li>
+            <li><b>Test.</b> A full conversation day on one charge, skin temperature at the temples, weight balance, and 60 minutes of comfortable wear.</li>
+          </ol>
+        </div>
+        <div class="steps-card">
+          <p class="eyebrow">What today's glasses teach</p>
+          <ul class="facts">
+            <li>Meta Ray-Ban Display keeps the battery, a speaker and a microphone in one arm and the main board with a Snapdragon AR1 Gen 1 in the other (<a href="https://www.notebookcheck.net/Teardown-of-Meta-Ray-Ban-Smart-Glasses-reveals-innovative-AR-display-in-detail.1134728.0.html" rel="noopener">Notebookcheck</a>).</li>
+            <li>Its display is an LCoS panel lit by three LEDs, folded through lenses, mirrors and a polarising beam splitter (<a href="https://www.ifixit.com/News/113543/theres-groundbreaking-waveguide-tech-inside-metas-800-ar-glasses-but-dont-count-on-fixing-them" rel="noopener">iFixit</a>), into a geometric reflective waveguide (<a href="https://hackaday.com/2025/10/09/the-fascinating-waveguide-technology-inside-metas-ray-ban-display-glasses" rel="noopener">Hackaday</a>).</li>
+            <li>Display parts make up about half of that product's bill of materials (<a href="https://techinsights.com/zh-tw/node/61791" rel="noopener">TechInsights</a>), which is why Vision buys its display before it ever designs one.</li>
+            <li>The whole frame is glued, so the 960 mWh battery is hard to replace (<a href="https://www.androidauthority.com/meta-ray-ban-display-teardown-ifixit-3605921" rel="noopener">Android Authority</a>). Vision's custom frame should use screws and a swappable battery arm.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 

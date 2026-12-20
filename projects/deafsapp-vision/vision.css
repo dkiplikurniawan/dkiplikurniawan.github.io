@@ -221,6 +221,45 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .no-webgl .insp-stage { display: none; }
 .no-webgl .insp { grid-template-columns: 1fr; }
 
+/* ---------------------------------------------------------------- build */
+.build { padding: clamp(4.5rem, 9vw, 7rem) 0; border-top: 1px solid var(--line); background: radial-gradient(ellipse 50% 40% at 80% 10%, rgba(242, 179, 91, 0.06), transparent 70%), var(--ink); }
+.builds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; counter-reset: b; }
+.builds li { position: relative; display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem; border-radius: 20px; border: 1px solid var(--line); background: rgba(238, 241, 246, 0.02); }
+.builds li.is-final { border-color: rgba(92, 225, 230, 0.3); background: linear-gradient(180deg, rgba(92, 225, 230, 0.07), rgba(92, 225, 230, 0.01)); }
+.build-k { font: 500 11.5px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); }
+.builds li.is-final .build-k { color: var(--cyan); }
+.builds h3 { font-size: 1.35rem; }
+.builds p:not(.build-k) { font-size: 14.5px; color: #B8BFCB; line-height: 1.55; }
+.builds .build-cost { margin-top: auto; padding-top: 0.6rem; border-top: 1px dashed var(--line); font-size: 13px !important; color: var(--muted) !important; }
+@media (max-width: 900px) { .builds { grid-template-columns: 1fr; } }
+.bom { margin-top: 2.5rem; }
+.bom-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 0.8rem; }
+.bom-head .eyebrow { margin: 0; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; margin-bottom: 0.8rem; }
+.bom table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14.5px; }
+.bom th { text-align: left; font: 500 11px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 0.8rem 1rem; background: rgba(238, 241, 246, 0.03); }
+.bom td { padding: 0.75rem 1rem; border-top: 1px solid var(--line); vertical-align: top; color: #C4CAD5; }
+.bom td:first-child { color: var(--ui); font-weight: 600; white-space: nowrap; }
+.bom a, .facts a { color: var(--cyan); text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .bom table, .bom tbody { display: block; min-width: 0; }
+  .bom thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .bom tr { display: block; padding: 0.9rem 1rem; border-top: 1px solid var(--line); }
+  .bom tbody tr:first-child { border-top: 0; }
+  .bom td { display: grid; grid-template-columns: 5.6rem 1fr; gap: 0.75rem; padding: 0.2rem 0; border: 0; }
+  .bom td:first-child { display: block; white-space: normal; margin-bottom: 0.35rem; font-size: 15.5px; }
+  .bom td:nth-child(2)::before { content: "Job"; }
+  .bom td:nth-child(3)::before { content: "Example"; }
+  .bom td:nth-child(4)::before { content: "Why"; }
+  .bom td::before { font: 500 10.5px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 0.25rem; }
+}
+.build-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+@media (max-width: 900px) { .build-grid { grid-template-columns: 1fr; } }
+.steps-card { padding: 1.25rem; border-radius: 20px; border: 1px solid var(--line); background: var(--ink-3); }
+.fab { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.55rem; color: #C4CAD5; font-size: 15px; }
+.fab b, .facts b { color: var(--ui); }
+.facts { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.6rem; color: #C4CAD5; font-size: 14.5px; }
+
 /* ---------------------------------------------------------------- method */
 .method { padding: clamp(4.5rem, 9vw, 7rem) 0; border-top: 1px solid var(--line); background: var(--ink-2); }
 .stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; }

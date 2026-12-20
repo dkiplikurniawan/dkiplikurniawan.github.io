@@ -8,10 +8,10 @@ import { createRenderer, addEnvironment, fitToCanvas, damp, easeInOutCubic } fro
 // Where the camera goes when a part is picked: azimuth (0 = front, + = wearer's left), elevation.
 const VIEWS = {
   signCam: [-0.25, 0.4], innerCams: [2.7, 0.25], led: [0.55, 0.3], waveguide: [-0.45, 0.12], projector: [-1.15, 0.2],
-  mics: [0.95, 0.75], speakers: [2.25, 0.5], board: [-1.5, 0.35], battery: [1.6, 0.3], frame: [-0.6, 0.28],
+  mics: [0.95, 0.75], speakers: [2.25, 0.5], board: [-1.5, 0.35], battery: [1.6, 0.3], flex: [-1.2, 0.45], frame: [-0.6, 0.28],
 };
 const HOME = [-0.62, 0.32];
-const INSIDE = new Set(['board', 'battery']);
+const INSIDE = new Set(['board', 'battery', 'flex']);
 
 export function createInspector({ canvas, labelsEl, panel, reducedMotion }) {
   const renderer = createRenderer(canvas, { alpha: true });
@@ -139,7 +139,7 @@ export function createInspector({ canvas, labelsEl, panel, reducedMotion }) {
     if (Math.abs(e - state.explode) > 1e-4) { state.explode = e; g.explode(easeInOutCubic(e)); active = true; }
     // Zoom out as it explodes so every part stays in frame; narrow screens need more room.
     const aspect = camera.aspect;
-    const fit = (aspect < 1.2 ? Math.max(0.6, aspect * 0.78) : 1) / (1 + 0.22 * state.explode);
+    const fit = (aspect < 1.2 ? Math.max(0.6, aspect * 0.78) : 1) / (1 + 0.45 * state.explode);
     if (Math.abs(camera.zoom - fit) > 1e-4) { camera.zoom = fit; camera.updateProjectionMatrix(); active = true; }
     if (state.fly) {
       const f = state.fly;
